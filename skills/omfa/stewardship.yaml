@@ -4,10 +4,10 @@ skill:
   repository: https://github.com/openmodelingfoundation/skills
 subject-revision:
   algorithm: sha256-manifest-v1
-  digest: sha256:f2ddf7e789348e39e30560ed7431e2f7e4c6a191be6a478e32012637baf6dd53
+  digest: sha256:ae4353dfe0be052a45921a10a64b672949677d44048a7733443f4547178040da
   manifest:
   - path: SKILL.md
-    digest: sha256:0a9f611f14a5363fd44a7c127616f30f66a708fc105f448cbb310c74302710f5
+    digest: sha256:90755a90a8486446ad864d6b916463fbb0390061c7058939b79702596ec0876d
   - path: assets/GUIDANCE-TEMPLATE.md
     digest: sha256:a93b514a884e001d894cdbe4b83c3285d94d4ec0313c88f317398f1bf93ca916
   - path: assets/abm-spec-template.md
@@ -99,6 +99,58 @@ guidance-provenance:
   bases: []
   provenance-gap: Module-level source mapping has not yet been completed.
   limitations: []
+- guidance-id: g-0f8a41d3
+  scope:
+    files:
+    - SKILL.md
+    sections:
+    - file: SKILL.md
+      anchor: compensation-and-complementarity-in-automation
+  consequential: true
+  bases:
+  - type: literature
+    evidence:
+      location: https://doi.org/10.1016/0005-1098(83)90046-8
+    rationale: Motivates giving reviewers context for intervention and opportunities
+      to practise the skills retained under automation.
+  - type: literature
+    evidence:
+      location: https://doi.org/10.1145/2844546
+    rationale: Motivates allocating repeatable work to automation and designing the
+      workflow to support human judgment and learning.
+  - type: community-practice
+    evidence:
+      location: https://www.kitchensoap.com/2012/09/21/a-mature-role-for-automation-part-i/
+      revision: '2012-09-21'
+    rationale: Motivates choosing the level of automation separately for evidence
+      gathering, analysis, action selection, and execution, and making the limits
+      of automated checks visible.
+  - type: community-practice
+    evidence:
+      location: https://www.kitchensoap.com/2013/08/20/a-mature-role-for-automation-part-ii/
+      revision: '2013-08-20'
+    rationale: Motivates letting modelers redirect the analysis as their interpretation
+      of the evidence develops.
+  limitations:
+  - Applies principles from industrial control and systems operations to scientific
+    modeling workflows.
+- guidance-id: g-e671fb80
+  scope:
+    files:
+    - SKILL.md
+    sections:
+    - file: SKILL.md
+      anchor: scientific-handoff-for-agent-assisted-implementation
+  consequential: true
+  bases:
+  - type: literature
+    evidence:
+      location: https://doi.org/10.18564/jasss.4259
+    rationale: ODD supports discussion and revision of model design and can link scientific
+      descriptions to implementation.
+  limitations:
+  - Scoped adoption and decision authority are OMF skill workflow conventions for
+    agent-assisted work.
 reviews:
   structural:
     claims: []

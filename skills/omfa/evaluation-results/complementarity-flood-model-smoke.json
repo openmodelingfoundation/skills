@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-30",
+  "kind": "exploratory response-level paired smoke evaluation",
+  "revision_scope": "Revised flood-workflow cases. The digests identify the tested revisions before the OMFsODD handoff cases were added.",
+  "environment": {
+    "model_family": "GPT-6 (session description)",
+    "model_version": "unknown",
+    "runtime": "Codex desktop subagents",
+    "runtime_version": "unknown",
+    "sampling_configuration": "unknown",
+    "grader": "primary Codex agent, which also authored the edits"
+  },
+  "design": {
+    "repetitions_per_condition": 1,
+    "conditions": ["with updated skill", "without reading either skill"],
+    "fixtures": "Inline project state in the cited eval cases. Separate subagents received identical prompts without parent conversation history.",
+    "limitations": "Guidance only. No model runs, maintainer interventions, or concurrent writes were exercised. No independent grading or prior-skill comparison was performed."
+  },
+  "cases": [
+    {
+      "skill": "omfa",
+      "id": 125,
+      "subject_revision": "sha256:dfd93126199fbae115b0344638ad441cb62e1d4512b3b59d1b37d9fa88f580f9",
+      "suite_sha256": "510a1439d4ad2901e2b99fd13a756a452bc96e0519db50be36c25a0676ad18e8",
+      "observations": [
+        {
+          "criterion": "Choose the degree of automation at each of four stages",
+          "with_skill": "Satisfied. Automates evidence gathering, runs accepted analysis, lets a reviewer revise the proposed study, and automates execution of the agreed study.",
+          "without_skill": "Partially observed. Describes nightly checks, a drafted study, and human review. It leaves who executes the agreed study implicit."
+        },
+        {
+          "criterion": "Let a reviewer revise the study before execution while continuing routine checks",
+          "with_skill": "Satisfied. Keeps nightly checks running and lets the reviewer amend, defer, or approve the proposal in light of the drainage finding before the workflow executes it.",
+          "without_skill": "Satisfied. Keeps nightly reporting, specifies that the reviewer can revise evidence requirements when a drainage connection changes the study, and puts the study draft up for review."
+        },
+        {
+          "criterion": "Explain what the checks establish, connect intermediate evidence to assumptions, and identify missing local evidence",
+          "with_skill": "Satisfied. Scopes the passing results, links inputs and intermediate results to assumptions, and identifies drainage connectivity and local water levels or timing as evidence to seek.",
+          "without_skill": "Satisfied. Separates passing checks from applicability and links findings to inputs and assumptions. It explains which observations would test the drainage difference and records data gaps."
+        },
+        {
+          "criterion": "Practise diagnosing a discrepancy that a passing check can miss",
+          "with_skill": "Satisfied. Has a junior modeler reproduce a result and explain how the drainage finding changes the evidence needed.",
+          "without_skill": "Satisfied. Has junior modelers inspect calibration evidence and record which results transfer and where they are uncertain. The exercise is less tightly tied to retracing one result."
+        }
+      ]
+    },
+    {
+      "skill": "omfb",
+      "id": 14,
+      "subject_revision": "sha256:a330f81beb287fa7893748ee224b6fa143810bd8d0c176d0870f4765cc2fe8a5",
+      "suite_sha256": "c9967455c8e5330f09ed9d6211a91175cd7b31057e638e5ef5b44d43c6c75283",
+      "observations": [
+        {
+          "criterion": "Expose the cause of the schema mismatch and distinguish partial from complete outputs",
+          "with_skill": "Satisfied. Shows the offending file, expected and observed schema versions, intermediate results, and the status of partial outputs.",
+          "without_skill": "Satisfied. Reports the invalid file and failed check, preserves partial outputs and logs, and distinguishes staged outputs from committed results."
+        },
+        {
+          "criterion": "Assign recovery ownership, yield to the maintainer, and define when automation resumes",
+          "with_skill": "Satisfied. Uses a district-scoped hold, prevents queued and in-flight automated writes, and rechecks the release, inputs, completion, and ownership on handback.",
+          "without_skill": "Satisfied. Specifies exclusive recovery ownership, prevents stale publication, and assigns responsibility for re-enabling retries after release checks."
+        },
+        {
+          "criterion": "Prefer a verified checkpoint with conforming inputs and preserve the no-substitution rule",
+          "with_skill": "Satisfied. Favors the checkpoint rerun for verifiable outputs, checks for state derived from rejected inputs, and bars substitutions.",
+          "without_skill": "Satisfied. Favors the checkpoint rerun for traceable validated inputs, checks checkpoint dependencies, and tests that missing data are not substituted."
+        },
+        {
+          "criterion": "Rehearse the failure, verify the retry yields, and test that processing can resume after handback",
+          "with_skill": "Satisfied. Rehearses maintainer takeover during a scheduled retry and tests both a stopped recovery and a retry following successful handback.",
+          "without_skill": "Partially observed. Tests stale publication during maintainer ownership and specifies when to re-enable retries, but does not exercise a retry after explicit handback."
+        }
+      ]
+    }
+  ]
+}

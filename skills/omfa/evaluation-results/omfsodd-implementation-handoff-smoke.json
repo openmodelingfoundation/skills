@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-30",
+  "kind": "exploratory response-level smoke evaluation",
+  "revision_scope": "The OMFA record covers case 126 at the recorded skill and suite revisions. The paired OMFB observation covers its earlier case 15 revision.",
+  "environment": {
+    "model_family": "GPT-6 (session description)",
+    "model_version": "unknown",
+    "runtime": "Codex desktop subagents",
+    "runtime_version": "unknown",
+    "grader": "primary Codex agent, which also authored the edits"
+  },
+  "design": {
+    "repetitions_per_condition": 1,
+    "conditions": ["with updated skill", "without reading either skill"],
+    "fixtures": "Inline project state in the cited prompts. One subagent per skill and one baseline subagent answering both prompts, all without parent conversation history.",
+    "limitations": "Guidance only. No implementation was modified or run. The baseline shared context across prompts. No independent grading or comparison against earlier skill versions."
+  },
+  "cases": [
+    {
+      "skill": "omfa",
+      "id": 126,
+      "subject_revision": "sha256:ae4353dfe0be052a45921a10a64b672949677d44048a7733443f4547178040da",
+      "suite_sha256": "f4f567f30ac7d7e800b12d027258631cf18a1e4b2379ebcaa9be0a4208cffebe",
+      "with_skill": "Met the three criteria. Named the v1.2 model and adopted sections, kept output naming delegated, and explicated the difference in travel per step. Held the routing choice for the model lead while allowing independent work. Identified the scientific specification and decision log as the places to record the handoff.",
+      "without_skill": "Named v1.2 and the accepted sections, honored delegation, offered both routing choices, and held the affected work while allowing independent work. Suggested a three-cell example and left the effect on travel per step implicit."
+    },
+    {
+      "skill": "omfb",
+      "id": 15,
+      "subject_revision": "sha256:0480e38ac93897dcf4399dd610c3f662d4e1da43d313e9cb5b00aebd42733c86",
+      "suite_sha256": "c2da39e6c69580b38d6bbe93c4fa3f89aba64c8e6e77cc9a7d0fbaf3df913bb9",
+      "with_skill": "Met the three criteria. Linked OMFsODD v1.2 sections 3 and 7 to routing code and verification, derived A=0, B=10, C=0 after one step, and proposed correcting the code and tests under the accepted rule while routing a proposed change to OMFA.",
+      "without_skill": "Derived the same first-step result and proposed correcting both the code and test under the accepted rule. Left the section-to-code-to-test mapping and routing of a proposed scientific change implicit."
+    }
+  ]
+}

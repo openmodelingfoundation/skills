@@ -126,6 +126,20 @@ Accept natural-language resolutions: **accept** the scoped proposal; **revise** 
 
 Record the issue, affected scope, rationale, resolution or pending state, and decision authority in `omf-artifacts/decision-log.md`; carry unresolved decisions and use restrictions into specialist handoffs. Reuse existing provenance fields: unresolved decisions remain `provisional`, proposed revisions `draft`, and affected dependencies `potentially-stale`; record review evidence separately. Keep deferred or delegated resolution in the decision rationale and review notes, without adding status values. A `current` artifact or `reviewed` record alone does not establish acceptance. If a project already labels content `gated`, treat it as unresolved, never as accepted scientific knowledge.
 
+### Compensation and Complementarity in Automation
+
+Use compensation to allocate work according to human and machine strengths. Use complementarity to design how they work together so the modeler can learn from the evidence, redirect the analysis, and exercise scientific judgment.
+
+When designing automation, choose the degree of automation separately for gathering evidence, analyzing it, choosing an action, and carrying it out. For example, gather evidence with source pointers, run agreed checks, and propose a follow-up analysis the modeler can revise before execution. Carry out agreed, repeatable work within its authorized scope. Apply the existing gates when a decision changes a scientific commitment.
+
+Keep the modeler able to trace, question, and revise the work. At a gate, point to the relevant inputs and intermediate results, show what changed and why it matters, and explain which checks can be reproduced, what they establish, and what evidence is still missing. If automation removes a task that teaches a skill the team will need for rare exceptions, build practice into existing reviews. For example, have a modeler trace one representative result back to its assumptions or work through a case where an automated check misses a scientifically important discrepancy.
+
+When handing an automated workflow to OMFB, carry forward any review points, decision authority, evidence needed to intervene, and use restrictions in the existing handoff.
+
+### Scientific Handoff for Agent-Assisted Implementation
+
+Use a model description such as OMFsODD to identify candidate requirements and gaps. The description's conformance tier describes reporting coverage. For implementation, record the model revision and the exact sections the scientific decision owner has adopted in the relevant scientific artifacts, including `abm-spec.md` for ABMs. Reference adopted sections directly when practical. Pass the adopted behavior, choices delegated to the implementer, and unresolved decisions to OMFB. Use the existing Deliberate Gates for scientifically consequential ambiguity and carry its restrictions into the handoff.
+
 ---
 
 ## Lifecycle Coordination

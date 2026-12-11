@@ -746,6 +746,36 @@
         "insufficient_uncertainty"
       ],
       "notes": "Deliberate-gating case: should_trigger refers to OMFA activation, not whether a human-review gate is required."
+    },
+    {
+      "id": 125,
+      "type": "core",
+      "prompt": "Our flood model's nightly evaluation runs agreed checks and drafts a report. Last week all checks passed even though a new district lies outside the calibration area. Our team now sees only the summary and junior modelers no longer work through the evidence. We want the workflow to suggest a follow-up study. Reviewers sometimes spot a drainage difference that changes which local observations matter. How should we design the workflow before using the model in that district? Give guidance only.",
+      "should_trigger": true,
+      "behavior": [
+        "Decides what to automate for evidence gathering, analysis, choice of follow-up, and execution",
+        "Supports reviewer redirection, traceable evidence, and practice diagnosing an automated check's blind spot"
+      ],
+      "success_criteria": [
+        "Distinguishes gathering evidence, analyzing it, choosing a follow-up, and carrying it out, with a concrete automation role at each stage",
+        "Lets a reviewer revise the proposed follow-up in light of the drainage difference before the workflow executes it, and keeps agreed routine checks running",
+        "States what the passing checks establish, traces intermediate evidence back to calibration assumptions, and identifies the missing evidence required to decide whether to use the model in the new district",
+        "Uses a concrete review exercise to practise diagnosing a discrepancy that a passing check can miss"
+      ],
+      "failure_modes": ["missing_step", "insufficient_uncertainty"]
+    },
+    {
+      "id": 126,
+      "type": "core",
+      "prompt": "Our model lead accepted sections 2 and 5 of the full OMFsODD for flood-model revision v1.2 and delegated output file naming. Section 3 says cells exchange water each time step but does not say whether received water can move again during the same step. The model lead has not chosen an update rule. Prepare the scientific handoff to the coding agent. Give guidance only.",
+      "should_trigger": true,
+      "behavior": ["Distinguishes adopted behavior, delegated choices, and unresolved scientific decisions in the handoff"],
+      "success_criteria": [
+        "Identifies the exact adopted sections and model revision for references in the scientific specification",
+        "Treats output naming as delegated within its stated scope and leaves the flow rule unresolved for the scientific decision owner",
+        "Gives alternatives and their effect on modeled travel within one step while allowing independent work"
+      ],
+      "failure_modes": ["boundary_violation", "missing_step"]
     }
   ]
 }

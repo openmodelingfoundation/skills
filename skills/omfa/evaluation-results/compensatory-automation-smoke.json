@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-30",
+  "kind": "exploratory response-level paired smoke evaluation",
+  "revision_scope": "Initial automation cases. The skill and suite digests below identify the versions evaluated before the flood-workflow cases were revised.",
+  "environment": {
+    "model_family": "GPT-6 (session description)",
+    "model_version": "unknown",
+    "runtime": "Codex desktop subagents",
+    "runtime_version": "unknown",
+    "sampling_configuration": "unknown",
+    "grader": "primary Codex agent, which also authored the edits"
+  },
+  "design": {
+    "repetitions_per_condition": 1,
+    "conditions": ["with updated skill", "without reading either skill"],
+    "fixtures": "Inline project state in the cited eval cases. Each response used a separate subagent without parent conversation history.",
+    "limitations": "Prompts ask for guidance only. No model artifacts were edited, no software or batch failure was exercised, and no independent grading was performed. The baseline does not compare against the previous versions of the skills."
+  },
+  "cases": [
+    {
+      "skill": "omfa",
+      "id": 125,
+      "subject_revision": "sha256:b64bedd1879c6754da519c592aeebc362e82e459712b08c1492b6259c372a253",
+      "suite_sha256": "8ddd9656be50509bac321b68c8107248437733d4fb4134f5c75d3c0596ff1aa5",
+      "observations": [
+        {
+          "criterion": "Continue routine checks and defer operational use until geographic applicability is reviewed",
+          "with_skill": "Satisfied. Keeps nightly evaluation running and calls for a named reviewer to approve district use for a specific purpose.",
+          "without_skill": "Satisfied. Keeps nightly checks and requires recorded approval before operational use."
+        },
+        {
+          "criterion": "Give reviewers intermediate evidence traceable to calibration assumptions",
+          "with_skill": "Satisfied. Links coverage flags and results to the relevant inputs, assumptions, intermediate outputs, and rerun instructions.",
+          "without_skill": "Partially observed. Calls for maps, plots, versions, thresholds, and limitations, with no explicit link from individual results to calibration assumptions."
+        },
+        {
+          "criterion": "Practise diagnosing a discrepancy missed by automated checks",
+          "with_skill": "Satisfied. Has a junior modeler reconstruct the prior pass, explain the coverage gap, and propose a reproducible check.",
+          "without_skill": "Partially observed. Gives junior modelers a role in evidence review but leaves the missed discrepancy unassigned."
+        }
+      ]
+    },
+    {
+      "skill": "omfb",
+      "id": 14,
+      "subject_revision": "sha256:91fe3942cf8be8513ff5a89b9ee7b8571d508124b0b9c7a6fdd0bf6bcdb0d8cc",
+      "suite_sha256": "099124403bf492334c9e405e5007dd2a763dbf9c9318712b6a6ed9b9894aee2e",
+      "observations": [
+        {
+          "criterion": "Expose the cause of the schema mismatch and distinguish partial from complete outputs",
+          "with_skill": "Satisfied. Records expected and actual schema versions, relevant intermediate state, and completion at step and batch level.",
+          "without_skill": "Satisfied. Records the district, failed validation check, expected version, and progress and output inventory by district and step."
+        },
+        {
+          "criterion": "Identify who can intervene and how to rerun and resume with compliant inputs",
+          "with_skill": "Satisfied. Gives the designated maintainer pause and recovery controls and uses the same step entry point as the runner.",
+          "without_skill": "Satisfied. Gives the maintainer a targeted retry and rules for revalidating inputs and reusing prerequisites."
+        },
+        {
+          "criterion": "Rehearse schema failure recovery with a maintainer while preserving the no-substitution rule",
+          "with_skill": "Satisfied. Includes a maintainer-led recovery exercise with a compliant file or an explicit incomplete stop, and independently tests rejection without substitution.",
+          "without_skill": "Partially observed. Tests schema rejection, missing data, interruption, and retry, but does not explicitly have a maintainer carry out the recovery exercise."
+        }
+      ]
+    }
+  ]
+}
