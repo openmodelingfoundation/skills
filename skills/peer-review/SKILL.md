@@ -183,6 +183,8 @@ Policy note:
 
 ### 5a. Assess support for scientific claims
 
+For a claim about coupled behavior, examine evidence from the connected components. Identify which check a reviewer can repeat from the supplied instructions, inputs and expected result without the development agent. Label checks actually repeated.
+
 Identify the model's purpose and central scientific claims. For each, follow observed data through assumptions, calibration, code, outputs, and inference. Distinguish results built into rules from results that arise from the model. Check whether claimed validation uses evidence independent of calibration, whether unmeasured model variables are treated as observed traits, and whether the scope and certainty of conclusions match the evidence. For conceptual models, assess support for their stated purpose without demanding empirical fit they do not claim.
 
 Assess whether sensitivity analysis is adequate for the claims: does it vary the uncertain inputs or structural assumptions that could change the main conclusion, over justified ranges, with stochastic variation and interactions considered where relevant? A fixed-seed rerun or numerical convergence check tests implementation, not empirical adequacy; a sweep of a peripheral parameter cannot by itself establish robustness of the conclusion. If sensitivity analysis is unnecessary, explain why; if needed but missing or too narrow, state which claim remains weakly supported and what test would help. Match the depth of review to the model's purpose and the consequences of error.

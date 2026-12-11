@@ -117,7 +117,7 @@ Keep these principles in mind while planning and drafting:
 - **Ground from real expertise**: start from real task runs, corrections, and project artifacts, not generic advice.
 - **Scope coherently**: define one composable unit of work and keep the boundary clear.
 - **Design for context efficiency**: keep `SKILL.md` concise, move deep detail into `references/`, and add explicit load conditions.
-- **Prefer defaults over menus**: choose one default tool or approach and use alternatives only as fallbacks.
+- **Fit the guidance to the task**: specify tools and ordering where the method requires them. Keep a short example when it prevents rework on a model the community uses. See the [skill authoring reference](docs/agent-skills-creation-reference.md#designing-for-the-models-researchers-can-access).
 
 ### Create Your Skill Folder
 

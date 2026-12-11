@@ -12,9 +12,11 @@ This repository is designed for researchers, research software engineers, studen
 
 ## Repository Philosophy
 
-Agent Skills capture specialized methodological knowledge that foundation models do not consistently possess. This repository follows a "shrink-to-fit" philosophy: as foundation models improve, skills are simplified or removed, preserving only frontier community knowledge, standards, workflows, and practices beyond models' reliable capabilities.
+OMF skills and prompts serve researchers using open-weight models hosted by research computing departments, smaller models with limited context, and hosted models paid for individually or by an institution. We keep the scientific criteria explicit and aim to meet them with as few tokens as practical across a whole task. Avoiding repeated context, unnecessary output and retries can stretch a personal quota or shared compute allocation, broaden access and reduce the energy used for inference. A short worked example earns its place when it helps a model meet those criteria with less rework.
 
 The ultimate goal of these Agent Skills is to provide community-informed guidance that sharpens expertise, automates rote and boilerplate work, and fosters critical thinking and deeper engagement with the modeling process through structured workflows that encode best practices.
+
+See the [design philosophy sources](docs/agent-skills-creation-reference.md#design-philosophy-sources) for the research behind these authoring choices.
 
 ## Quick Start
 
@@ -150,16 +152,16 @@ introduced or exposed by this work, and fix low-risk inconsistencies. Flag large
 refactors separately. Run the full relevant validation.
 ```
 
-For a second sanity check, open a fresh chat and context window for an adversarial pass:
+When a change warrants independent review, give a fresh chat the diff, the scientific or software commitments it must preserve, and the available validation results. For example:
 
 ```markdown
-Review the current repository state as an independent maintainer. Identify correctness issues,
-unnecessary complexity, stale documentation, inconsistent abstractions, and high-value simplifications.
-Do not assume existing design choices are correct. Separate low-risk cleanup from larger architectural
-recommendations.
+Review this implementation change against the approved plan. Trace each
+changed model behavior to its scientific assumption and the evidence that
+checks it. Report discrepancies with file references and flag any behavior
+the available evidence cannot establish.
 ```
 
-For maximum safety, run these prompts using the `/plan` skill so the agent generates a detailed plan for you to verify before proceeding with any file level changes.
+Ask for a plan when you want to review proposed edits before authorizing them. Changes to scientific commitments require the responsible researcher's decision.
 
 ## Repository Structure
 

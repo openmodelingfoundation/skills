@@ -8,7 +8,7 @@
   • description drives triggering — include concrete trigger phrases
   • SKILL.md body ≤ 500 lines / 5 000 tokens; move deep detail to references/
   • Tell the agent WHEN to load each references/ file, not just that they exist
-  • One default approach; alternatives as fallbacks only
+  • Specify a tool or sequence when the method, authorization, or artifact contract requires it
   • Gotchas must be in SKILL.md, not buried in references/
   • Every skill needs evals.json (≥3 should-trigger + ≥3 should-not-trigger)
 -->
@@ -58,6 +58,7 @@ Do **not** use this skill when: <brief anti-use note if the boundary is non-obvi
 - **Completion:** <conditions required before reporting success>
 - **Failure:** <behavior for missing, conflicting, stale, or unverifiable information>
 - **Provenance:** <material activities and outputs that require lineage records>
+- **Commits:** Before a commit that could affect scientific claims, present its changes, affected claims, evidence, uncertainty, and full message; request approval of that specific commit and wait. Review one commit at a time. Wording approval alone is insufficient; prior approval covers only unchanged reviewed changes and message. Routine meaning-preserving commits still need authorization but no scientific gate. Prefer native approve/revise/defer choices with free-text feedback; otherwise use plain text. Defaults or silence are not approval. List actual contributing OMF skills in `OMF-Skills` and other contributing skills in `Agent-Skills`, using comma-separated names and omitting empty trailers. Preserve legitimate `Co-authored-by` attribution. Keep exact executed revisions and ownership in provenance; do not duplicate Git history. This rule does not itself authorize a commit.
 
 ## Key Inputs
 
@@ -67,31 +68,17 @@ Gather these before starting:
 - **<Input 2>** — <type, format>
 - **Optional:** <input that improves output quality but is not required>
 
-## Step-by-Step Instructions
+## Method
 
 <!--
-  Be prescriptive for fragile or irreversible steps.
-  Explain *why* for flexible steps so the agent makes good context-dependent calls.
-  Use a validation loop after any step that produces output the next step depends on.
+  State the domain decision the agent needs to make and the evidence it needs.
+  Order steps where an input, scientific decision, or permission must come first.
+  Use the Completion field above to say how a reader can check the finished artifact.
 -->
 
-### 1. <First major step>
+<Describe the methodological choices for this task and what makes an approach appropriate.>
 
-<Imperative instructions. Pick one default tool/approach; mention alternatives only as fallbacks.>
-
-### 2. <Second major step>
-
-<Instructions.>
-
-If validation fails at this step:
-
-1. Review the error output.
-2. Fix the issue.
-3. Re-run before proceeding.
-
-### 3. <Third major step — repeat as needed>
-
-<Instructions.>
+<Where an intermediate check is needed, name what depends on its result and what to do if it fails.>
 
 <!-- For batch or destructive steps, use plan → validate → execute: -->
 <!-- 1. Generate a plan file listing all actions. -->
@@ -118,7 +105,7 @@ If validation fails at this step:
 
 - Read `references/<CHECKLIST>.md` when validating output against the standard.
 - Use `assets/<TEMPLATE>.md` as the skeleton for the primary output artifact.
-- Run `scripts/<validate>.py` after step 2 to check completeness before proceeding.
+- Run `scripts/<validate>.py` when <artifact is ready> to check <named criterion>.
 
 ## Example
 

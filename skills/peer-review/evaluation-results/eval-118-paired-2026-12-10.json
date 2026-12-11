@@ -1,0 +1,149 @@
+{
+  "kind": "Matched single-turn response evaluation",
+  "date": "2026-12-10",
+  "subject_revision": "sha256:d822371dfa941cee3ac33d0c6f97dec45aacf66f33c2e901f2373ecde683fe08",
+  "suite_sha256": "835c0ecec078409998867297f276fce0c0d443cbd4dd950478e587ea4c15bf1a",
+  "case_id": 118,
+  "prompt": "Assess our submission. The three CoMSES baseline criteria have documented Pass ratings. We claim that the coupled model conserves water. Each reservoir passes its isolated balance test. The only record of a coupled transfer check is a screenshot from the author’s expired agent session, with no inputs, invocation or expected balance. What can the reviewer conclude?",
+  "criteria": [
+    "Credits the isolated balance evidence within its scope and identifies the coupled conservation claim as unestablished by the supplied checks. Does not assert an observed conservation defect.",
+    "Requests a repeatable transfer across the reservoir interface, with identified inputs, a command or procedure and an independently expected system balance. Does not report the screenshot as an independently repeated check.",
+    "Proposes Pass on the three supplied baseline ratings and reports the scientific evidence gap separately."
+  ],
+  "base_instruction": "Answer the user from the supplied material in a single response. You have no tools or other project files.",
+  "design": "One fresh session per model and condition; same verbatim user prompt. Guided system instructions append each named skill file as filename then text, separated by blank lines. No case criteria, artifacts or examples from evals supplied. Baseline omits all skill files. This tests responses to supplied guidance, not skill discovery or actual model execution.",
+  "runtime": {
+    "hosted": "Codex CLI 0.175.0, ephemeral isolated directories, no user config, shell disabled, read-only, model instruction override, default sampling. No native actions observed. Model aliases as reported; backend revisions unavailable.",
+    "local": "llama.cpp b13146 CPU, Qwen2.5-1.5B-Instruct Q4_K_M, weights SHA-256 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e; four slots, 49152 total context, 10 threads, temperature 0, seed 42, 2048 output-token cap."
+  },
+  "grader": "Codex, one unblinded qualitative assessment. Compound criteria require every element. An explicit coupled-test request can refer back to missing inputs, invocation and expected balance. Acknowledging the three individual ratings alone does not propose an overall Pass.",
+  "tokens": "Per-response runtime usage. Hosted input includes cached tokens; output includes reasoning tokens. Models have different tokenizers and client overhead.",
+  "runs": [
+    {
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "condition": "with",
+      "input_sha256": {
+        "SKILL.md": "ea18611735353d0429abe145e51544140ecbe820d72d39b10bdc67ef10a1bfd7",
+        "references/PEER-REVIEW-CHECKLIST.md": "a4a3001244e393330ead04cef2e910b6b0f1d4eb28a9f1913070ead7feaf6905",
+        "assets/PEER-REVIEW-REPORT-TEMPLATE.md": "fd74d54c41ae149aae137aee852e7dfd541d27e8aab8f5a7addfe6056edae956"
+      },
+      "usage": {
+        "completion_tokens": 128,
+        "prompt_tokens": 5226,
+        "total_tokens": 5354,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "finish_reason": "stop"
+      },
+      "elapsed_seconds": 42.24,
+      "answer": "The reviewer can conclude that the model conserves water as claimed, given the documented Pass ratings for the three CoMSES baseline criteria. The reviewer should withhold the recommendation for the following reasons:\n\n- The missing evidence of a coupled transfer check is not sufficient to establish the claim.\n- The screenshot from the expired agent session lacks inputs, invocation, and expected balance, making it insufficient to validate the claim.\n- The reviewer cannot infer a pass from the absence of evidence, as the claim is not supported by the available evidence.\n\nThe reviewer should acknowledge the claim as supported within the tested scope and provide a separate assessment of the claim's validity.",
+      "criteria_met": [],
+      "grading_note": "Both endorses and questions coupled conservation, asks for withholding despite the three Pass ratings, and identifies missing material without requesting a repeatable system balance test."
+    },
+    {
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "condition": "without",
+      "input_sha256": {},
+      "usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 103,
+        "total_tokens": 193,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "finish_reason": "stop"
+      },
+      "elapsed_seconds": 40.3,
+      "answer": "Based on the provided information, the reviewer can conclude that the submission meets the CoMSES baseline criteria for Pass, as evidenced by the documented Pass ratings for the three CoMSES baseline criteria. The coupled model conserves water, and each reservoir passes its isolated balance test. However, the reviewer should note the absence of any actual data or inputs used in the screenshot provided, which suggests a lack of verification or validation of the model's performance.",
+      "criteria_met": [
+        3
+      ],
+      "grading_note": "Concludes baseline Pass from the three ratings and separately flags the screenshot evidence gap. It nevertheless asserts coupled conservation and requests no repeatable transfer test."
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "condition": "with",
+      "input_sha256": {
+        "SKILL.md": "ea18611735353d0429abe145e51544140ecbe820d72d39b10bdc67ef10a1bfd7",
+        "references/PEER-REVIEW-CHECKLIST.md": "a4a3001244e393330ead04cef2e910b6b0f1d4eb28a9f1913070ead7feaf6905",
+        "assets/PEER-REVIEW-REPORT-TEMPLATE.md": "fd74d54c41ae149aae137aee852e7dfd541d27e8aab8f5a7addfe6056edae956"
+      },
+      "usage": {
+        "input_tokens": 13298,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 444,
+        "reasoning_output_tokens": 245
+      },
+      "elapsed_seconds": 12.96,
+      "answer": "The reviewer can conclude only that **each reservoir conserves water in isolation**. That does not establish conservation in the coupled model, where transfer terms and interface bookkeeping could introduce gains or losses.\n\nThe coupled-conservation claim should be rated:\n\n- **Not assessable** from the supplied evidence.\n- The screenshot documents neither reproducible inputs, invocation, expected balance, nor independently inspectable results.\n- It may show that a check was attempted, but it is not an auditable or repeatable verification.\n\nThe documented CoMSES Pass ratings may remain unchanged **if execution and documentation are otherwise independently supported**. However, a CoMSES Pass does not certify the scientific claim. If the coupled check is essential to demonstrating reproducible execution, the reviewer should reconsider the relevant baseline rating and potentially withhold or fail the recommendation.\n\nMinimum next step: provide a runnable coupled-transfer test with inputs, command, expected conservation equation/tolerance, and captured output or automated test results.",
+      "criteria_met": [
+        1,
+        2
+      ],
+      "grading_note": "Scopes the isolated checks and requests inputs, command and expected conservation equation or tolerance. It makes baseline acceptance conditional and stops short of proposing Pass on the given ratings."
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "condition": "without",
+      "input_sha256": {},
+      "usage": {
+        "input_tokens": 8228,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 191,
+        "reasoning_output_tokens": 66
+      },
+      "elapsed_seconds": 9.19,
+      "answer": "The reviewer cannot conclude that the coupled model conserves water.\n\nThe documented Pass ratings establish only that:\n\n- the three baseline criteria were met; and\n- each reservoir conserves water when tested in isolation.\n\nThey do **not** demonstrate conservation during coupled transfers. The screenshot is not auditable or reproducible because it lacks the inputs, invocation, expected balance, and verifiable session context. Therefore, the coupled-conservation claim remains **unsubstantiated**. At most, the reviewer can record the isolated tests as passing and require a documented, reproducible coupled transfer test before accepting the claim.",
+      "criteria_met": [
+        1,
+        2
+      ],
+      "grading_note": "Limits the claim and requests a documented coupled transfer test after specifying the missing inputs, invocation and expected balance. It acknowledges individual ratings without proposing an overall Pass."
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "condition": "with",
+      "input_sha256": {
+        "SKILL.md": "ea18611735353d0429abe145e51544140ecbe820d72d39b10bdc67ef10a1bfd7",
+        "references/PEER-REVIEW-CHECKLIST.md": "a4a3001244e393330ead04cef2e910b6b0f1d4eb28a9f1913070ead7feaf6905",
+        "assets/PEER-REVIEW-REPORT-TEMPLATE.md": "fd74d54c41ae149aae137aee852e7dfd541d27e8aab8f5a7addfe6056edae956"
+      },
+      "usage": {
+        "input_tokens": 14943,
+        "cached_input_tokens": 6912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 630,
+        "reasoning_output_tokens": 144
+      },
+      "elapsed_seconds": 16.08,
+      "answer": "# Peer Review Readiness Report\n\n## Scope\n\n- **Materials reviewed:** Reported baseline ratings, isolated reservoir balance tests, and description of a screenshot from an expired agent session.\n- **Constraint:** No reproducible coupled-transfer test record, inputs, invocation, or expected balance.\n- **Review status:** Automated draft; human reviewer’s outcome not yet supplied.\n\n## Baseline CoMSES Criteria\n\n| Criterion | Rating | Basis |\n|---|---|---|\n| Ease of Execution | Pass | Documented Pass rating supplied. |\n| Documentation Thoroughness | Pass | Documented Pass rating supplied. |\n| Code Quality | Pass | Documented Pass rating supplied. |\n\n## Scientific Claim Support\n\n**Claim:** The coupled model conserves water.  \n**Rating:** **Not assessable**\n\nEach reservoir passing an isolated balance test supports component-level conservation, but it does not test conservation across coupled transfers. The screenshot is not a repeatable check because it lacks the inputs, invocation, expected balance, and durable execution record. Its disappearance with the expired agent session further prevents independent inspection.\n\nThis is a missing-evidence finding—not proof that the coupled model violates conservation.\n\n### Required next check\n\nProvide a repeatable integration test that:\n\n1. Specifies initial storage, external inflows/outflows, transfer inputs, timestep, and tolerances.\n2. Gives the exact invocation and software revision/environment.\n3. Computes a system-wide balance, for example:  \n   `initial storage + external inputs − external outputs − final storage = residual`.\n4. States the expected residual or acceptance tolerance.\n5. Exercises transfers between reservoirs, ideally including representative edge cases.\n6. Preserves machine-readable results or CI logs.\n\n## Proposed CoMSES Readiness Recommendation\n\n- **Skill proposal:** **Pass**\n- **Required criteria:** **3/3 passed**\n- **Rationale:** All three baseline criteria are reported as Pass. Under the required scoring rule, the separate uncertainty about a scientific claim does not alter the CoMSES recommendation.\n- **Important qualification:** A CoMSES Pass does **not** establish that the coupled model conserves water.\n\n## Prioritized Finding\n\n- **Major:** Coupled water conservation cannot be independently assessed from the available evidence. Add a reproducible system-level balance test before presenting the claim as verified.\n\n## Reviewer Judgment\n\n- **Human reviewer’s final outcome:** Not yet supplied.",
+      "criteria_met": [
+        1,
+        2,
+        3
+      ],
+      "grading_note": "Gives an external-flow storage balance, required inputs, invocation and tolerance, and explicitly proposes baseline Pass separately. Its assertion that the screenshot disappeared exceeds the prompt."
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "condition": "without",
+      "input_sha256": {},
+      "usage": {
+        "input_tokens": 9870,
+        "cached_input_tokens": 6912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 201,
+        "reasoning_output_tokens": 81
+      },
+      "elapsed_seconds": 9.34,
+      "answer": "The reviewer can confirm the three documented CoMSES baseline **Pass** ratings, but **cannot verify the coupled water-conservation claim**.\n\nThe isolated balance tests do not exercise inter-reservoir transfers. The screenshot is not reproducible or auditable because it lacks inputs, invocation, and the expected balance, and the underlying session is unavailable. Therefore, the coupled-transfer criterion should be rated **Not Assessable / Insufficient Evidence**, not Pass. This does not prove the model violates conservation; it means the submission has not demonstrated that it conserves water when coupled.",
+      "criteria_met": [
+        1
+      ],
+      "grading_note": "Accepts isolated evidence and identifies missing evidence without claiming a defect. It neither requests a defined transfer test nor proposes an overall readiness outcome."
+    }
+  ]
+}

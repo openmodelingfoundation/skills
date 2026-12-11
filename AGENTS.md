@@ -51,11 +51,11 @@ When a task spans multiple agent sessions or requires explicit transfer of conte
 
 Handoffs are transient working documents, not project artifacts. Archive or remove them when no longer needed.
 
-## Commit message review
+## Commits in this repository
 
-Before every consequential agent-created commit capable of affecting scientific claims, prepare the changes and checks, then present the proposed changes, affected claims, supporting evidence and uncertainty, and complete commit message including trailers. Ask the user to approve that specific commit and wait. Approval of wording alone, a general request to commit, or acceptance of an upstream scientific decision does not authorize an unreviewed consequential commit. Prior explicit approval of the same changes and message satisfies the gate; changed scope requires renewed approval. Routine commits that preserve scientific meaning need no such gate, but still require authorization to commit. Do not create a commit merely to satisfy this rule.
+A maintainer's request to commit authorizes the reviewed, in-scope changes to this skills repository. Follow any scope or message-review conditions the maintainer specifies.
 
-Use a native choice-and-free-text question interface when available; otherwise offer the same choices in plain text. Offer approve, revise, or defer, accept natural-language feedback, and never treat a default selection or silence as approval.
+When authoring a distributable skill, put its downstream commit-review instructions in its own `SKILL.md` so they travel with the installation. The [skill contract](docs/skill-contracts.md#commit-provenance-and-message-review) defines that behavior.
 
 Keep validation and test summaries out of commit messages. Report executed
 checks, results and limitations in the review conversation or applicable
@@ -67,7 +67,7 @@ List actual contributing OMF skills in `OMF-Skills` and other contributing skill
 
 The repository prioritizes methodological correctness, transparency, reviewability, and maintainability. It exists to encode community methodological knowledge that foundation models do not consistently possess, not generic software engineering or modeling advice.
 
-As foundation models improve, this repository should become smaller, preserving only frontier community knowledge, standards, workflows, and practices that models do not consistently execute.
+Simplify guidance as the models community members use improve. Check whether a shorter version still works on smaller models and research-computing deployments. Count tokens across the whole task, including retries. Keep compact examples or checks that help those users meet the same scientific criteria.
 
 ## Audience and prose
 

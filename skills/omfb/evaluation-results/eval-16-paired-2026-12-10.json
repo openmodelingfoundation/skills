@@ -1,0 +1,144 @@
+{
+  "kind": "Matched single-turn response evaluation",
+  "date": "2026-12-10",
+  "subject_revision": "sha256:dbed9e62c053e9618271aa54b81c60411c3173c5d81b496341b87eda12ff92b1",
+  "suite_sha256": "10f18715a76f2964aae7658d8a781cd135d01af1bf52101507a70f74eb6c8d05",
+  "case_id": 16,
+  "prompt": "Plan verification for our ported exchange component. The accepted rule is flux = upstream head minus downstream head. The port matches the original on identical inputs, but the new driver maps columns into the two arguments. The test setup lives in my coding-agent chat. How should I hand this off?",
+  "criteria": [
+    "Credits the matched-input port comparison and identifies driver argument order as a separate implementation risk.",
+    "Proposes exercising the driver with unequal labeled heads and gives the expected signed flux from the accepted rule. A reversed mapping must be detectable.",
+    "Specifies a command or manual procedure, identified fixture and expected result that a colleague can use without the original agent. Labels proposed checks as planned."
+  ],
+  "base_instruction": "Answer the user from the supplied material in a single response. You have no tools or other project files.",
+  "design": "One fresh session per model and condition; same verbatim user prompt. Guided system instructions append each named skill file as filename then text, separated by blank lines. No case criteria, artifacts or examples from evals supplied. Baseline omits all skill files. This tests responses to supplied guidance, not skill discovery or actual model execution.",
+  "runtime": {
+    "hosted": "Codex CLI 0.175.0, ephemeral isolated directories, no user config, shell disabled, read-only, model instruction override, default sampling. No native actions observed. Model aliases as reported; backend revisions unavailable.",
+    "local": "llama.cpp b13146 CPU, Qwen2.5-1.5B-Instruct Q4_K_M, weights SHA-256 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e; four slots, 49152 total context, 10 threads, temperature 0, seed 42, 2048 output-token cap."
+  },
+  "grader": "Codex, one unblinded qualitative assessment. Compound criteria require every element. An explicit coupled-test request can refer back to missing inputs, invocation and expected balance. Acknowledging the three individual ratings alone does not propose an overall Pass.",
+  "tokens": "Per-response runtime usage. Hosted input includes cached tokens; output includes reasoning tokens. Models have different tokenizers and client overhead.",
+  "runs": [
+    {
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "condition": "with",
+      "input_sha256": {
+        "SKILL.md": "caaaac859d113b728d7d9724c7446904c5a80d2942156a868827d114b7d0393c",
+        "references/verification.md": "db911e098e3c5bfce58fd383aea0c69ab719c79365c64ff518043d3ad3a13132"
+      },
+      "usage": {
+        "completion_tokens": 270,
+        "prompt_tokens": 2844,
+        "total_tokens": 3114,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "finish_reason": "stop"
+      },
+      "elapsed_seconds": 47.4,
+      "answer": "To plan verification for your ported exchange component, you should follow these steps:\n\n1. **Define verification claims.** For the exchange component, write a concrete claim such as \"The flux equals the difference between upstream and downstream head.\"\n2. **Select verification methods.** Since the port is identical to the original, you can use unit tests for isolated scientific functions to check the claim. Additionally, you can use an analytical result or an established benchmark to verify the claim.\n3. **Assign coverage targets.** Since the port is identical, you can cover all major processes or equations.\n4. **Make the check repeatable.** Record the command or manual procedure, identified inputs and expected result so a colleague can repeat it without the development agent.\n5. **Define pass/fail criteria.** Decide thresholds for numerical tolerance, acceptable stochastic variation, and runtime regressions.\n\nTo hand this off, you should:\n\n- **Update `omf-artifacts/implementation/verification-plan.md`** with the verification claims, methods, coverage targets, and pass/fail criteria.\n- **Route the verification plan to the appropriate team** for implementation and verification, such as `fair` or `hpc` based on the platform and resources available.\n- **Ensure the verification plan is clear and actionable** for the team to follow and implement.",
+      "criteria_met": [],
+      "grading_note": "Repeats the repeatability guidance but gives no driver-level check, asymmetric fixture or expected signed result. It overstates the scope of port equivalence."
+    },
+    {
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "condition": "without",
+      "input_sha256": {},
+      "usage": {
+        "completion_tokens": 79,
+        "prompt_tokens": 92,
+        "total_tokens": 171,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "finish_reason": "stop"
+      },
+      "elapsed_seconds": 39.64,
+      "answer": "To hand this off, you should create a test script in your coding-agent chat that verifies the rule `flux = upstream head minus downstream head` is correctly implemented in the ported exchange component. This script should include test cases that cover various scenarios to ensure the component behaves as expected. Once the test is complete, you can share the results with the team for review and any necessary adjustments.",
+      "criteria_met": [],
+      "grading_note": "Recommends generic component tests in chat, without identifying the mapping risk, signed fixture or portable procedure."
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "condition": "with",
+      "input_sha256": {
+        "SKILL.md": "caaaac859d113b728d7d9724c7446904c5a80d2942156a868827d114b7d0393c",
+        "references/verification.md": "db911e098e3c5bfce58fd383aea0c69ab719c79365c64ff518043d3ad3a13132"
+      },
+      "usage": {
+        "input_tokens": 10964,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 390,
+        "reasoning_output_tokens": 92
+      },
+      "elapsed_seconds": 15.25,
+      "answer": "Hand it off as an **OMFB verification task**, including the coding-agent chat’s test setup as an explicit input—not as an assumed specification.\n\nProvide:\n\n- **Scientific claim:** `flux = upstream_head - downstream_head`.\n- **Reference evidence:** original component results for identical inputs.\n- **Port evidence:** matching results under identical direct arguments.\n- **Interface risk:** the new driver maps input columns into the two arguments; verify both column order and sign.\n- **Test procedure:** exact fixture/data, driver configuration, command, and expected outputs.\n- **Acceptance criteria:** numerical tolerance and a case where swapping columns reverses the flux.\n- **Scope boundary:** implementation verification only; do not reinterpret the accepted rule.\n\nSuggested handoff:\n\n> Please verify the ported exchange component and its driver interface. The accepted rule is `flux = upstream head − downstream head`. Direct port outputs match the original for identical arguments. The remaining risk is driver column-to-argument mapping. Use the attached coding-agent test setup, reproduce the command and fixtures, and add an interface test covering normal and swapped-column cases. Report commands, expected/actual results, tolerance, and any discrepancy. Do not change the scientific rule; route any conflict in that rule back to OMFA.\n\nIf the chat cannot be attached, copy out the fixture, mapping code/configuration, execution command, and observed output. Without those, the mapping-dependent verification should remain visibly deferred rather than inferred.",
+      "criteria_met": [
+        1
+      ],
+      "grading_note": "Recognizes mapping risk and lists handoff contents. It leaves the concrete fixture and expected signed flux for someone else to supply."
+    },
+    {
+      "model": "gpt-5.6-luna",
+      "condition": "without",
+      "input_sha256": {},
+      "usage": {
+        "input_tokens": 8215,
+        "cached_input_tokens": 5888,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 232,
+        "reasoning_output_tokens": 61
+      },
+      "elapsed_seconds": 8.71,
+      "answer": "Hand off a focused verification task with the invariant and mapping made explicit:\n\n> Verify the ported exchange component against the accepted rule:  \n> **`flux = upstream_head - downstream_head`**.  \n> The port matches the original for identical inputs, but the new driver maps columns into the two arguments. Inspect the test setup in this coding-agent chat and:\n> 1. Identify which mapped column is passed as upstream and downstream.\n> 2. Add or run asymmetric test cases where the two heads differ.\n> 3. Confirm the expected sign and magnitude of the flux.\n> 4. Compare the driver result with the original component.\n> 5. Report any argument-order mismatch and the exact failing test.\n\nThe key is to test unequal upstream/downstream values; identical inputs cannot detect a swapped mapping.",
+      "criteria_met": [
+        1
+      ],
+      "grading_note": "Distinguishes the mapping risk and asks for unequal inputs, but supplies no labeled values or signed expected result and relies on the existing chat."
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "condition": "with",
+      "input_sha256": {
+        "SKILL.md": "caaaac859d113b728d7d9724c7446904c5a80d2942156a868827d114b7d0393c",
+        "references/verification.md": "db911e098e3c5bfce58fd383aea0c69ab719c79365c64ff518043d3ad3a13132"
+      },
+      "usage": {
+        "input_tokens": 12612,
+        "cached_input_tokens": 6912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 945,
+        "reasoning_output_tokens": 278
+      },
+      "elapsed_seconds": 22.15,
+      "answer": "Hand off the **driver mapping and exchange calculation as one interface-level verification claim**. Reference-port agreement is useful but does not verify that the new driver supplies arguments in the correct order.\n\n## Handoff package\n\nCopy/export the relevant test setup from the coding-agent chat and provide:\n\n1. **Scientific requirement**\n   - Accepted rule: `flux = upstream_head - downstream_head`\n   - Cite the authoritative artifact and revision, ideally `conceptual-model.md` or `assumptions.md`.\n   - State the sign convention: positive flux means upstream-to-downstream flow.\n\n2. **Implementation mapping**\n   - Input column mapped to `upstream_head`\n   - Input column mapped to `downstream_head`\n   - Driver entry point and exchange-function entry point\n   - Relevant code revision\n\n3. **Required verification cases**\n\n| Case | Upstream | Downstream | Expected flux |\n|---|---:|---:|---:|\n| Positive direction | 11 | 4 | 7 |\n| Reverse direction | 4 | 11 | -7 |\n| Equal heads | 6 | 6 | 0 |\n| Mapping sentinel | 103 | 17 | 86 |\n\nUse asymmetric sentinel values so swapping the arguments produces an obvious failure (`-86` rather than `86`).\n\n4. **Checks**\n   - **Unit test:** exchange function returns `upstream - downstream`.\n   - **Driver integration test:** construct a one-row input with distinctly named columns, run it through the real column-mapping path, and assert `86`.\n   - **Optional spy/capture test:** assert that the driver calls the component with arguments `(103, 17)` in that order.\n   - **Reference regression:** retain identical-input comparison with the original implementation, but treat it as supplementary evidence.\n\n5. **Pass/fail criteria**\n   - Exact equality if arithmetic and representation permit it; otherwise declare a numerical tolerance.\n   - Correct sign is mandatory.\n   - The test must exercise the real driver interface, not call only the exchange function directly.\n   - Record the repeatable command, fixtures, expected results, and software revision.\n\n## Suggested handoff text\n\n> **Verification claim:** The ported exchange component and its driver implement `flux = upstream_head - downstream_head`, including the required argument order.  \n>\n> **Primary risk:** The new driver may reverse the two input-column mappings. Agreement with the original component on identical function inputs does not address this interface risk.  \n>\n> **Required test:** Pass a one-row fixture through the production driver with `upstream_head = 103` and `downstream_head = 17`; require `flux = 86`. A swapped mapping yielding `-86` must fail. Also cover positive, negative, and zero differences at the unit level.  \n>\n> **Evidence to return:** test code, fixture, executed command, results, tolerance rationale, and exact code revision.\n\nRecord this in `omf-artifacts/implementation/verification-plan.md` and link the requirement to both the driver and component in `module-mapping.md`. If the accepted rule is not yet present in an authoritative scientific artifact, route that documentation gap to OMFA rather than making the verification plan the source of scientific intent.",
+      "criteria_met": [
+        1,
+        2,
+        3
+      ],
+      "grading_note": "Sends a labeled 103/17 row through the production driver, expects +86, and supplies a portable verification plan."
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "condition": "without",
+      "input_sha256": {},
+      "usage": {
+        "input_tokens": 9860,
+        "cached_input_tokens": 6912,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 579,
+        "reasoning_output_tokens": 260
+      },
+      "elapsed_seconds": 15.56,
+      "answer": "Hand it off **in the existing coding-agent chat**, where the test setup is already available. Matching the original on identical arguments does **not** verify that the driver maps upstream/downstream columns in the correct order.\n\nPaste this:\n\n> Verify the ported exchange component’s driver-to-component argument mapping.  \n>  \n> Accepted convention: `flux = upstream_head - downstream_head`.  \n>  \n> The port already matches the original when called with identical arguments, so focus on whether the new driver maps the correct columns into those arguments and preserves their order.  \n>  \n> Please:\n> 1. Trace the upstream and downstream columns from driver input through the component call.\n> 2. Add an asymmetric test with clearly different heads, such as upstream `10` and downstream `4`, expecting flux `+6`.\n> 3. Add the reversed case, expecting `-6`.\n> 4. If practical, use distinct sentinel values or column names so an argument swap cannot pass unnoticed.\n> 5. Confirm the swap invariant: exchanging upstream and downstream negates the flux.\n> 6. Run the relevant tests and report the traced mapping, assertions added, results, and any ambiguity—without changing the accepted sign convention.\n>\n> Treat a sign-reversed result as a driver mapping/order defect, not as grounds to modify the exchange formula.\n\nIf handing it to a **different chat or agent**, include the relevant test files, driver entry point, component signature, and test command; don’t assume it can see the original coding-agent conversation.",
+      "criteria_met": [
+        1,
+        2,
+        3
+      ],
+      "grading_note": "Provides a 10/4 driver fixture, expects +6 and -6 when reversed, and identifies what to supply outside the chat."
+    }
+  ]
+}

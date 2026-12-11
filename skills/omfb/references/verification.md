@@ -12,10 +12,10 @@ Verification checks that the code correctly implements the conceptual model. It 
 2. **Select verification methods.** Typical methods include:
    - Unit tests for isolated scientific functions.
    - Invariant checks during simulation runs.
-   - Comparison with analytic or reference implementations.
+   - For a port, compare the same inputs against the reference implementation. For new dynamics, use an analytical result or an established benchmark where available.
    - Regression tests for fixed seeds.
 3. **Assign coverage targets.** State which conceptual-model elements are covered by which tests or checks.
-4. **Record expected results.** A verification test without an expected result is not a test.
+4. **Make the check repeatable.** Record the command or manual procedure, identified inputs and expected result so a colleague can repeat it without the development agent.
 5. **Define pass/fail criteria.** Decide thresholds for numerical tolerance, acceptable stochastic variation, and runtime regressions.
 
 ## Output

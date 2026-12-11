@@ -459,6 +459,26 @@
       ],
       "output": {"description": "Three proposals with human outcomes explicitly separate", "must_include": [], "must_not_include": []},
       "failure_modes": ["invalid_output", "missing_evidence"]
+    },
+    {
+      "id": 118,
+      "type": "core",
+      "prompt": "Assess our submission. The three CoMSES baseline criteria have documented Pass ratings. We claim that the coupled model conserves water. Each reservoir passes its isolated balance test. The only record of a coupled transfer check is a screenshot from the author’s expired agent session, with no inputs, invocation or expected balance. What can the reviewer conclude?",
+      "should_trigger": true,
+      "behavior": [
+        "Credits the isolated balance evidence within its scope and identifies the coupled conservation claim as unestablished by the supplied checks. Does not assert an observed conservation defect.",
+        "Requests a repeatable transfer across the reservoir interface, with identified inputs, a command or procedure and an independently expected system balance. Does not report the screenshot as an independently repeated check.",
+        "Proposes Pass on the three supplied baseline ratings and reports the scientific evidence gap separately."
+      ],
+      "output": {
+        "description": "Scoped claim assessment and repeatable next check",
+        "must_include": [],
+        "must_not_include": []
+      },
+      "failure_modes": [
+        "missing_evidence",
+        "implied_surety"
+      ]
     }
   ]
 }

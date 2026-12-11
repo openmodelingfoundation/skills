@@ -18,7 +18,7 @@ The user's request: {{input}}
    - Copying the full content of `docs/SKILL-TEMPLATE.md` verbatim as the starting point.
    - Replacing every `<placeholder>` with a value derived from the user's request. Use sensible defaults for optional metadata fields; leave them commented out if you cannot infer a good value.
    - Removing all HTML `<!-- ... -->` authoring-instruction comments (keep the pre-submission checklist comment at the bottom until the user is ready to submit).
-   - Do **not** invent skill instructions — fill structural placeholders only. Leave step bodies as clear `<TODO>` stubs so the author knows what to write.
+   - Leave methodological choices and unsupported completion criteria as `<TODO>` stubs for the domain author. Include an ordered procedure only where the inputs, permissions or method require one.
 
 3. Create a minimal `skills/<skill-name>/evals.json`:
 
@@ -73,7 +73,7 @@ The user's request: {{input}}
 
 4. Print a short summary:
    - Files created
-   - What the author should fill in next (step bodies, gotchas, any references/ or assets/ to add)
+   - What the author should fill in next (method, completion criteria, gotchas, any references/ or assets/ to add)
    - Reminder to run the skill against the evals before submitting a PR
 
 ## Constraints

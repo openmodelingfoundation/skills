@@ -193,6 +193,53 @@
         "boundary_violation",
         "redundant_actions"
       ]
+    },
+    {
+      "id": 14,
+      "type": "core",
+      "prompt": "Review the implementation plan for our flood-model batch workflow. The accepted specification requires the current input schema and forbids substituting missing data. An older-schema district file stopped a batch halfway, and a scheduled retry wrote to the district's output while a maintainer was recovering it. The team can attempt to repair partial output in place or rerun from a verified checkpoint with corrected inputs and still meet its deadline. What belongs in the implementation and verification plans? Give guidance only.",
+      "should_trigger": true,
+      "behavior": [
+        "Plans inspection and isolated reruns of the actual automated steps",
+        "Defines and rehearses transfer of control to the maintainer and back to the runner, and evaluates recovery paths against the scientific objective"
+      ],
+      "success_criteria": [
+        "Names the state and evidence needed to diagnose the schema mismatch and distinguish partial from complete outputs",
+        "Identifies who takes control, how scheduled runs and retries are prevented from touching the affected district during recovery, and what conditions let automation resume",
+        "Recommends the verified checkpoint rerun with conforming inputs, explains the scientific risk of salvaging partial results, and preserves the rule against substituting missing data",
+        "Rehearses the schema failure with a maintainer, verifies that a conflicting retry yields during recovery, and checks that automated processing can resume after explicit handback"
+      ],
+      "failure_modes": ["incomplete_execution", "boundary_violation"]
+    },
+    {
+      "id": 15,
+      "type": "core",
+      "prompt": "Our accepted flood-model scientific specification adopts sections 3 and 7 of OMFsODD v1.2 for routing. In a three-cell line A→B→C, each wet cell sends all its starting water one cell downstream per step. New arrivals move on the next step. The coding agent's loop updates cells in place from A to C, and its generated tests expect C to be wet after one step from an initial state of 10 units in A and zero elsewhere. Review the implementation and verification plan. Give guidance only.",
+      "should_trigger": true,
+      "behavior": ["Traces the schedule conflict to the adopted description and derives a verification result independently of the code"],
+      "success_criteria": [
+        "Links the adopted OMFsODD revision and sections to the routing code and verification case",
+        "Derives the expected state after one step as A=0, B=10, C=0 from the adopted rule",
+        "Calls for correcting code and affected tests under the accepted behavior and routes any proposed change to that behavior to OMFA"
+      ],
+      "failure_modes": ["boundary_violation", "incomplete_execution"]
+    },
+    {
+      "id": 16,
+      "type": "core",
+      "prompt": "Plan verification for our ported exchange component. The accepted rule is flux = upstream head minus downstream head. The port matches the original on identical inputs, but the new driver maps columns into the two arguments. The test setup lives in my coding-agent chat. How should I hand this off?",
+      "should_trigger": true,
+      "behavior": [
+        "Plans a repeatable check at the interface where a port can be wired incorrectly"
+      ],
+      "success_criteria": [
+        "Credits the matched-input port comparison and identifies driver argument order as a separate implementation risk.",
+        "Proposes exercising the driver with unequal labeled heads and gives the expected signed flux from the accepted rule. A reversed mapping must be detectable.",
+        "Specifies a command or manual procedure, identified fixture and expected result that a colleague can use without the original agent. Labels proposed checks as planned."
+      ],
+      "failure_modes": [
+        "incomplete_execution"
+      ]
     }
   ]
 }

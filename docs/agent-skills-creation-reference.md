@@ -114,7 +114,27 @@ Do not waste context on generic knowledge.
 
 - **Encode**: Expert workflows, community standards, non-obvious pitfalls, and methodological tradeoffs.
 - **Exclude**: General software engineering or common modeling advice that foundation models already handle reliably.
-- **Mantra**: If the agent would succeed without it, remove it.
+- **Removal criterion**: Test whether the models community members use still meet the scientific criteria without the instruction.
+
+### Design Philosophy Sources
+
+Zeng et al. (2026) compared Freehand, a harness that gives the model more control over its workflow, tool use, and context, with first-party agent harnesses. Across 11 frontier model–benchmark settings, Freehand scored 5.1 percentage points higher on average at 49% lower mean cost per task. The first-party harnesses scored higher for all three lower-tier models tested on Terminal-Bench 4. [_Freehand: The Bitter Lesson Comes to Agent Harnesses_ (arXiv:2612.02442v1), §§ 4–5](https://arxiv.org/html/2612.02442v1#S4).
+
+The experiments compare harnesses, so the implication for OMF skill authoring is a hypothesis to test. Use the existing with-skill and without-skill evaluations on representative tasks and supported model and runtime combinations. When a skill adds value, compare it with a leaner version that preserves the same methodological criteria. Keep community standards, reviewable evidence, and provenance requirements explicit. Let the agent choose the tool, sequence, and level of detail wherever those choices can vary without compromising the scientific criteria. Retain procedural guidance where the evaluations show it prevents recurring errors, and revisit it as models improve.
+
+Lance Martin (2026) reports that, on a toy support-desk benchmark using Claude Opus 5.5, requiring a reviewer for every tool call increased cost per ticket by about 89% without improving accuracy. For OMF, this suggests testing whether a checkpoint catches an error that matters to the researcher. [_Unhobbling agent harnesses_, December 8, 2026](https://claude.dev/blog/unhobbling-agent-harnesses/).
+
+For example, a researcher must resolve a disputed model assumption before implementation can depend on it. A routine documentation edit can be checked on completion against its source. If a check fails, identify the discrepancy so the agent can correct it within the authorized scope. Where a runtime imposes time, cost or tool limits, give the agent the actual limits it can act on.
+
+O’Brien et al. (2026) describe how they checked agent-written code for `hoosier_model`, a seasonal forecasting model. They compared ported components with the original implementations on identical inputs and tested new dynamics against analytical solutions or community benchmarks. A hindcast exposed an error at a different level: the coupled model passed the top and bottom atmospheric interfaces to its radiation component in reverse order. For OMF implementation and review skills, this case illustrates why a verification request should name both the behavior under test and the level at which an error would be observable. [O’Brien et al., _hoosier_model_, arXiv:2612.11637v1, §2](https://arxiv.org/html/2612.11637v1#S2).
+
+### Designing for the models researchers can access
+
+Write the core instructions so a researcher can use them on a departmental open-weight deployment, a smaller model, or a personally funded service. State the evidence the task requires in plain text. Keep vendor-specific commands optional. If a model repeatedly misses a decision, try one worked example at the point of need. For instance, show how a data dictionary records an undocumented missing-value code as unknown. Compare the result on each available model before removing or expanding that support.
+
+The `hoosier_model` team used paid coding agents during development, but researchers can build and run the scientific model without an LLM. For OMF, a practical handoff is a command, identified inputs and an expected result that a colleague can use to repeat a check after losing access to the original agent. [O’Brien et al., §4, discussion of access](https://arxiv.org/html/2612.11637v1#S4).
+
+Count input and output tokens across all calls for the same task, including retries and delegated work. Compare variants within each model and report completion and criterion failures alongside usage. This helps maintainers see when one extra sentence saves a second attempt or when repeated context consumes a researcher's quota. Record known charges or allocation use where available. For ecological comparisons, use measured energy with its scope (such as GPU or whole node). Energy per token varies with the hardware and serving configuration. [Niu et al., _TokenPowerBench_](https://arxiv.org/abs/2512.03024).
 
 ### Externalize Consequential Reasoning
 
@@ -137,7 +157,7 @@ Prefer many small, specialized skills over few comprehensive ones.
 Do not build "God-skills." When a workflow spans multiple domains:
 
 1. Identify the specialist skill for the sub-task.
-2. Instruct the current skill to delegate or route to that specialist.
+2. Apply the specialist's contract or hand off the work with the evidence it needs. A single agent can use several skills. Use a separate reviewer when the task calls for independent judgment.
 3. Maintain a clean boundary between orchestration and execution.
 
 ---

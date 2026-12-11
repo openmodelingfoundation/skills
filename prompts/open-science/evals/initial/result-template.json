@@ -53,6 +53,10 @@
       "elapsed_seconds": null,
       "agent_turns": null,
       "tool_calls": null,
+      "input_tokens_all_calls": null,
+      "output_tokens_all_calls": null,
+      "charge_or_allocation_used_with_units": null,
+      "metered_energy_with_units_and_scope": null,
       "deviations_from_case": []
     }
   ],

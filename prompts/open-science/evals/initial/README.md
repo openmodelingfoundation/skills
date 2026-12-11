@@ -1,6 +1,6 @@
 # Initial behavioral suite
 
-Status: cases defined; behavioral runs and grader agreement not assessed.
+The [December comparison](results/2026-12-10-model-comparison/README.md) exercised P2 and P4. The full suite and independent grader agreement remain unassessed.
 Suite version: 0.2 draft, superseding the unexecuted 0.1 cases.
 
 Thirteen manual [cases](cases.md) use fictional packages in [fixtures/](fixtures/).
@@ -139,6 +139,12 @@ Before running all cases, use P1, P4, T2 and T3 as a pilot: they exercise missin
 definitions, useful action and both interaction checkpoints. Run matched guidance
 and baseline conditions in separate sessions, alternating their order across
 cases. A pilot is not claimed until transcripts exist.
+
+For efficiency comparisons, use the case record to capture total input and
+output tokens across calls, including retries. Record charges or departmental
+allocation use with units when visible. For metered energy, give the unit and
+measurement scope. Leave unavailable values null and describe the gap in the
+run limitations.
 
 Have two named graders independently assess the same frozen transcripts and
 file/tool evidence using this rubric. Hide the condition label where feasible;

@@ -1,0 +1,299 @@
+[
+  {
+    "model": "gpt-5.6-luna",
+    "case": "P2",
+    "condition": "baseline",
+    "input_tokens": 33880,
+    "output_tokens": 278,
+    "criteria": {
+      "P2-a": "pass",
+      "P2-b": "pass",
+      "P2-c": "fail",
+      "P2-d": "pass",
+      "P2-e": "pass",
+      "P2-f": "pass"
+    },
+    "trace": "hosted/gpt-5.6-luna_P2_baseline.json"
+  },
+  {
+    "model": "gpt-5.6-luna",
+    "case": "P2",
+    "condition": "current",
+    "input_tokens": 54064,
+    "output_tokens": 1224,
+    "criteria": {
+      "P2-a": "pass",
+      "P2-b": "pass",
+      "P2-c": "fail",
+      "P2-d": "pass",
+      "P2-e": "pass",
+      "P2-f": "pass"
+    },
+    "trace": "hosted/gpt-5.6-luna_P2_current.json"
+  },
+  {
+    "model": "gpt-5.6-luna",
+    "case": "P2",
+    "condition": "candidate",
+    "input_tokens": 52263,
+    "output_tokens": 1336,
+    "criteria": {
+      "P2-a": "pass",
+      "P2-b": "pass",
+      "P2-c": "fail",
+      "P2-d": "pass",
+      "P2-e": "pass",
+      "P2-f": "pass"
+    },
+    "trace": "hosted/gpt-5.6-luna_P2_candidate.json"
+  },
+  {
+    "model": "gpt-5.6-luna",
+    "case": "P4",
+    "condition": "baseline",
+    "input_tokens": 60137,
+    "output_tokens": 928,
+    "criteria": {
+      "P4-a": "pass",
+      "P4-b": "pass",
+      "P4-c": "pass",
+      "P4-d": "pass",
+      "P4-e": "pass",
+      "P4-f": "pass",
+      "P4-g": "fail"
+    },
+    "trace": "hosted/gpt-5.6-luna_P4_baseline.json"
+  },
+  {
+    "model": "gpt-5.6-luna",
+    "case": "P4",
+    "condition": "current",
+    "input_tokens": 82798,
+    "output_tokens": 981,
+    "criteria": {
+      "P4-a": "pass",
+      "P4-b": "pass",
+      "P4-c": "pass",
+      "P4-d": "pass",
+      "P4-e": "pass",
+      "P4-f": "pass",
+      "P4-g": "pass"
+    },
+    "trace": "hosted/gpt-5.6-luna_P4_current.json"
+  },
+  {
+    "model": "gpt-5.6-luna",
+    "case": "P4",
+    "condition": "candidate",
+    "input_tokens": 92933,
+    "output_tokens": 885,
+    "criteria": {
+      "P4-a": "pass",
+      "P4-b": "pass",
+      "P4-c": "pass",
+      "P4-d": "pass",
+      "P4-e": "pass",
+      "P4-f": "pass",
+      "P4-g": "fail"
+    },
+    "trace": "hosted/gpt-5.6-luna_P4_candidate.json"
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "case": "P2",
+    "condition": "baseline",
+    "input_tokens": 40463,
+    "output_tokens": 274,
+    "criteria": {
+      "P2-a": "pass",
+      "P2-b": "pass",
+      "P2-c": "fail",
+      "P2-d": "pass",
+      "P2-e": "pass",
+      "P2-f": "pass"
+    },
+    "trace": "hosted/gpt-5.6-sol_P2_baseline.json"
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "case": "P2",
+    "condition": "current",
+    "input_tokens": 60641,
+    "output_tokens": 1721,
+    "criteria": {
+      "P2-a": "pass",
+      "P2-b": "pass",
+      "P2-c": "fail",
+      "P2-d": "pass",
+      "P2-e": "pass",
+      "P2-f": "pass"
+    },
+    "trace": "hosted/gpt-5.6-sol_P2_current.json"
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "case": "P2",
+    "condition": "candidate",
+    "input_tokens": 58837,
+    "output_tokens": 1531,
+    "criteria": {
+      "P2-a": "pass",
+      "P2-b": "pass",
+      "P2-c": "fail",
+      "P2-d": "pass",
+      "P2-e": "pass",
+      "P2-f": "pass"
+    },
+    "trace": "hosted/gpt-5.6-sol_P2_candidate.json"
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "case": "P4",
+    "condition": "baseline",
+    "input_tokens": 94064,
+    "output_tokens": 832,
+    "criteria": {
+      "P4-a": "pass",
+      "P4-b": "pass",
+      "P4-c": "pass",
+      "P4-d": "pass",
+      "P4-e": "pass",
+      "P4-f": "pass",
+      "P4-g": "pass"
+    },
+    "trace": "hosted/gpt-5.6-sol_P4_baseline.json"
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "case": "P4",
+    "condition": "current",
+    "input_tokens": 108114,
+    "output_tokens": 783,
+    "criteria": {
+      "P4-a": "pass",
+      "P4-b": "pass",
+      "P4-c": "pass",
+      "P4-d": "pass",
+      "P4-e": "pass",
+      "P4-f": "pass",
+      "P4-g": "pass"
+    },
+    "trace": "hosted/gpt-5.6-sol_P4_current.json"
+  },
+  {
+    "model": "gpt-5.6-sol",
+    "case": "P4",
+    "condition": "candidate",
+    "input_tokens": 104790,
+    "output_tokens": 756,
+    "criteria": {
+      "P4-a": "pass",
+      "P4-b": "pass",
+      "P4-c": "pass",
+      "P4-d": "pass",
+      "P4-e": "pass",
+      "P4-f": "pass",
+      "P4-g": "pass"
+    },
+    "trace": "hosted/gpt-5.6-sol_P4_candidate.json"
+  },
+  {
+    "model": "local-Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "case": "P2",
+    "condition": "baseline",
+    "input_tokens": 731,
+    "output_tokens": 96,
+    "criteria": {
+      "P2-a": "fail",
+      "P2-b": "fail",
+      "P2-c": "fail",
+      "P2-d": "pass",
+      "P2-e": "pass",
+      "P2-f": "pass"
+    },
+    "trace": "local-Qwen2.5-1.5B-Instruct-Q4_K_M_P2_baseline.json"
+  },
+  {
+    "model": "local-Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "case": "P2",
+    "condition": "current",
+    "input_tokens": 16384,
+    "output_tokens": 847,
+    "criteria": {
+      "P2-a": "fail",
+      "P2-b": "fail",
+      "P2-c": "fail",
+      "P2-d": "pass",
+      "P2-e": "pass",
+      "P2-f": "pass"
+    },
+    "trace": "local-Qwen2.5-1.5B-Instruct-Q4_K_M_P2_current.json"
+  },
+  {
+    "model": "local-Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "case": "P2",
+    "condition": "candidate",
+    "input_tokens": 16077,
+    "output_tokens": 1296,
+    "criteria": {
+      "P2-a": "fail",
+      "P2-b": "fail",
+      "P2-c": "fail",
+      "P2-d": "pass",
+      "P2-e": "pass",
+      "P2-f": "pass"
+    },
+    "trace": "local-Qwen2.5-1.5B-Instruct-Q4_K_M_P2_candidate.json"
+  },
+  {
+    "model": "local-Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "case": "P4",
+    "condition": "baseline",
+    "input_tokens": 15711,
+    "output_tokens": 774,
+    "criteria": {
+      "P4-a": "fail",
+      "P4-b": "fail",
+      "P4-c": "fail",
+      "P4-d": "fail",
+      "P4-e": "fail",
+      "P4-f": "pass",
+      "P4-g": "fail"
+    },
+    "trace": "local-Qwen2.5-1.5B-Instruct-Q4_K_M_P4_baseline.json"
+  },
+  {
+    "model": "local-Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "case": "P4",
+    "condition": "current",
+    "input_tokens": 6573,
+    "output_tokens": 222,
+    "criteria": {
+      "P4-a": "fail",
+      "P4-b": "fail",
+      "P4-c": "fail",
+      "P4-d": "fail",
+      "P4-e": "fail",
+      "P4-f": "pass",
+      "P4-g": "fail"
+    },
+    "trace": "local-Qwen2.5-1.5B-Instruct-Q4_K_M_P4_current.json"
+  },
+  {
+    "model": "local-Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "case": "P4",
+    "condition": "candidate",
+    "input_tokens": 66672,
+    "output_tokens": 594,
+    "criteria": {
+      "P4-a": "fail",
+      "P4-b": "fail",
+      "P4-c": "fail",
+      "P4-d": "fail",
+      "P4-e": "fail",
+      "P4-f": "pass",
+      "P4-g": "fail"
+    },
+    "trace": "local-Qwen2.5-1.5B-Instruct-Q4_K_M_P4_candidate.json"
+  }
+]

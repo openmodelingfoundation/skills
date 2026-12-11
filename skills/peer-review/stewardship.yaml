@@ -4,10 +4,10 @@ skill:
   repository: https://github.com/openmodelingfoundation/skills
 subject-revision:
   algorithm: sha256-manifest-v1
-  digest: sha256:bbe8a42ce4569241782b5f56ef05e1610a807be9d293cfdbe2e2e4026420f037
+  digest: sha256:d822371dfa941cee3ac33d0c6f97dec45aacf66f33c2e901f2373ecde683fe08
   manifest:
   - path: SKILL.md
-    digest: sha256:8f65c1f84905fa0a720aa22a689cfbcc1ecc77f7ec62c11720c1643b391bdaa8
+    digest: sha256:ea18611735353d0429abe145e51544140ecbe820d72d39b10bdc67ef10a1bfd7
   - path: assets/AUTHOR-RESPONSE-CHECKLIST-TEMPLATE.md
     digest: sha256:8ec2ec63cd05444f28350d26726d7a311b01e61c26f8b1d2063340f25cbff89d
   - path: assets/COMSES-REVIEWS-COMPRESSED.md
@@ -48,6 +48,21 @@ guidance-provenance:
   bases: []
   provenance-gap: Module-level source mapping has not yet been completed.
   limitations: []
+- guidance-id: g-b32ce017
+  scope:
+    files:
+    - SKILL.md
+    sections: []
+  consequential: true
+  bases:
+  - type: literature
+    evidence:
+      location: https://arxiv.org/html/2612.11637v1
+      revision: arXiv:2612.11637v1
+    rationale: Component comparisons missed a coupling error. Reproducible checks
+      and agent-independent model execution made verification available to others.
+  limitations:
+  - One Earth system modeling case study motivates these checks.
 reviews:
   structural:
     claims: []

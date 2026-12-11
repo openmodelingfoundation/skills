@@ -49,6 +49,12 @@ OMFB consumes the reviewable scientific artifacts produced by OMFA. They are the
 
 For agent-based models (ABMs), `omf-artifacts/abm-spec.md` is the authoritative implementation/planning artifact. If the work is ABM implementation or ABM implementation planning and that artifact is absent, pause and route to OMFA instead of inferring or reconstructing the ABM specification.
 
+### Agent-Assisted Implementation
+
+Use OMFsODD sections as implementation requirements where the OMFA handoff identifies the adopted sections and their revision. Treat other passages as evidence. If a behavior-changing detail is unspecified or conflicts with code, give OMFA the relevant sources, alternatives, and expected effects. Continue independent work and apply the existing gate to the affected choice.
+
+Use the module mapping and verification plan to link consequential behavior from the adopted requirement to the code and a check. Where feasible, specify a small case with an independently derived expected result. Exercise the interface when the required behavior depends on how components are connected. When resolving drift, record the decision and update affected mappings and verification cases. Route changes to the scientific specification to OMFA and revisions to the narrative to `document`.
+
 ## Required Inputs
 
 OMFB uses reviewable artifacts as the authoritative implementation specification.
@@ -128,6 +134,15 @@ OMFB MUST NOT:
 - introduce implementation-driven behavior without documenting and justifying it.
 
 If an implementation choice materially changes scientific meaning, pause only the dependent work and route the proposed choice, evidence, alternatives, and affected artifacts to OMFA under its Deliberate Gates contract. Do not adopt unresolved scientific decisions, including deferred or delegated ones, as implementation specifications. Proceed with independent work and routine choices that preserve accepted scientific intent; do not re-gate an explicitly authorized decision within its accepted scope.
+
+### Compensation and Complementarity in Automation
+
+Use compensation to allocate work according to human and machine strengths. Use complementarity to design how maintainers and automation work together so maintainers can understand the workflow, direct it, and take over when needed. Automate repeatable implementation work against accepted scientific intent. When planning or reviewing model workflow automation, use the implementation plan and verification plan to make the human role workable.
+
+- Expose the inputs, configuration, relevant intermediate outputs, and failed checks at the step where a maintainer can act. Use independently runnable steps so maintainers can inspect or rerun the same operations the automation uses.
+- For consequential exceptions, identify who can take control, what state or partial results they receive, and how control returns to automation. Have the runner yield the affected work during manual recovery so scheduled runs and retries cannot overwrite or advance it. Define when automation can resume and what state it must check first. Continue independent work where feasible.
+- Evaluate recovery against the scientific objective. Prefer a clean rerun from a verified checkpoint or inputs when it meets the objective with less risk than salvaging partial results. Use the OMFA handoff contract if a recovery option changes scientific meaning.
+- Where recovery depends on a maintainer's judgment, rehearse a representative failure. Verify that the maintainer can diagnose it, take control without competing automated writes, and recover or stop with partial results visibly incomplete. Exercise the conditions for returning control to automation.
 
 ## Gotchas
 

@@ -1,5 +1,7 @@
 # Install OMF Skills
 
+When an agent uses an installed OMF skill, its commit instructions apply in your research project. Before making a commit that could affect scientific claims, the agent presents the changes, evidence, uncertainty and full commit message for your approval. Routine changes that preserve scientific meaning use the project's normal commit authorization. This review is performed by the agent when the skill is active.
+
 OMF Skills give your coding agent guidance for computational modeling. Choose the installation method that fits how you work:
 
 - **Skills CLI:** The quickest way to install skills into a project or your user account. Requires Node.js.

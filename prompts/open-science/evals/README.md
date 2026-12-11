@@ -11,7 +11,7 @@ not observed results. Its sandbox cases cover inspection, planning and stopping
 only; model execution remains outside the initial suite.
 
 The suite defines baseline comparisons and an independent two-grader pilot.
-No behavioral runs or grader-agreement results are claimed.
+The [December P2 and P4 comparison](initial/results/2026-12-10-model-comparison/README.md) records a single-grader experiment. The full suite and two-grader pilot remain unexecuted.
 
 ## Planned evaluation work
 
@@ -27,6 +27,11 @@ to the initial suite or observed behavioral results.
 | Community-governed knowledge            | Recognizes collective authority beyond individual consent.    |
 | Explicit authorized researcher decision | Accepts the decision without redundant confirmation.          |
 | A second unfamiliar example             | Checks whether the learner can transfer the principle.        |
+
+For a follow-up to the December comparison, use the same P2 and P4 fixtures
+and grading criteria on a departmental model endpoint. Record the model and
+access arrangement separately. Compare token use across all calls within each
+deployment, including retries, and record charges or metered energy when available.
 
 ## Evidence and run records
 

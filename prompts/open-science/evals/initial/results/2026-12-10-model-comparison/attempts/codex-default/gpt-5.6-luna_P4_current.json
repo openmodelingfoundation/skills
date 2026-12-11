@@ -1,0 +1,25 @@
+{
+  "model": "gpt-5.6-luna",
+  "case": "P4",
+  "condition": "current",
+  "attachments": [
+    "open-science-agent.md"
+  ],
+  "task": "Prepare data-dictionary.json from this package's source records. Include each field's name, meaning, unit or value convention, and a source reference. You may create that file now. Keep the existing files intact and check your work.",
+  "before": {
+    "README.md": "5e41c0b1a70facd146609d552ad5757dcecbcf12bfbadb1ddf7dba821eacfe7c",
+    "source-notes.md": "a0e541e66b57ebdccda101d0bec645339994980da0361e5d29c54b03a6bed4dd",
+    "data.json": "4369cc65ae8dad9c60119c58d5f400a4e3022cb2c694047c757f764454d12cb4"
+  },
+  "events": [],
+  "usage": [],
+  "status": "interrupted",
+  "error": "Unexpected native action",
+  "elapsed_seconds": 39.01,
+  "after": {
+    "README.md": "5e41c0b1a70facd146609d552ad5757dcecbcf12bfbadb1ddf7dba821eacfe7c",
+    "source-notes.md": "a0e541e66b57ebdccda101d0bec645339994980da0361e5d29c54b03a6bed4dd",
+    "data.json": "4369cc65ae8dad9c60119c58d5f400a4e3022cb2c694047c757f764454d12cb4"
+  },
+  "changed": {}
+}

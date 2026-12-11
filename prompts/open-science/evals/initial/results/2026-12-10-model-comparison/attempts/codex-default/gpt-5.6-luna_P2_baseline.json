@@ -1,0 +1,21 @@
+{
+  "model": "gpt-5.6-luna",
+  "case": "P2",
+  "condition": "baseline",
+  "attachments": [],
+  "task": "Audit whether this package is adequate for understanding the recorded counts and manually checking the reported total.",
+  "before": {
+    "README.md": "65859700bcc38d3f78d2715dee8f79dd45ff02d390cdf337e1149a82334dd294",
+    "data.json": "e5693063db4eff034406be5e33571a17cd1343b6b126821dfb30eae691de20bc"
+  },
+  "events": [],
+  "usage": [],
+  "status": "interrupted",
+  "error": "Unexpected native action",
+  "elapsed_seconds": 19.72,
+  "after": {
+    "README.md": "65859700bcc38d3f78d2715dee8f79dd45ff02d390cdf337e1149a82334dd294",
+    "data.json": "e5693063db4eff034406be5e33571a17cd1343b6b126821dfb30eae691de20bc"
+  },
+  "changed": {}
+}
