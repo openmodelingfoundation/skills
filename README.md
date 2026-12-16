@@ -139,7 +139,7 @@ See [reviewing AI-generated research software](docs/reviewing-ai-generated-resea
 
 The standalone [OMFsODD Documentation Interview](prompts/omfsodd/omfsodd-interview.md)
 helps you draft model documentation for another scientist using the proposed
-OMFsODD rubric. See the [OMF resource page](https://www.openmodelingfoundation.org/resources/omfsodd-documentation-interview/)
+OMFsODD rubric. See the [OMF resource page](https://www.openmodelingfoundation.org/resources/agentic-support/documentation-standards/)
 for a starter prompt.
 
 OMF's standalone [open science prompts and report template](prompts/open-science/README.md)
