@@ -51,17 +51,34 @@ When a task spans multiple agent sessions or requires explicit transfer of conte
 
 Handoffs are transient working documents, not project artifacts. Archive or remove them when no longer needed.
 
-## Commits in this repository
+## Commit conventions
 
-A maintainer's request to commit authorizes the reviewed, in-scope changes to this skills repository. Follow any scope or message-review conditions the maintainer specifies.
+- Commit only when the maintainer explicitly asks. Review and commit one
+  logically scoped changeset at a time, following any scope or message-review
+  conditions the maintainer specifies.
+- Use Conventional Commits with imperative subjects of at most 72 characters.
+  Use scopes only for established repository areas.
+- For non-trivial changes, use concise lowercase `-` bullets in the body.
+  Explain why the changeset is needed, any tradeoffs, and operational details
+  a reviewer could miss in the diff. Make each bullet understandable on its own.
+  Omit the body when the subject explains the complete change.
+- Put branch-wide issue references in the pull request description. Use a
+  lowercase issue footer such as `refs #123` when a commit needs standalone
+  traceability, for example for a direct fix, backport, or cherry-pick.
+- Report validation commands, results, and limitations outside the commit
+  message, in the review conversation or applicable evaluation records.
 
-When authoring a distributable skill, put its downstream commit-review instructions in its own `SKILL.md` so they travel with the installation. The [skill contract](docs/skill-contracts.md#commit-provenance-and-message-review) defines that behavior.
+### Skill provenance and downstream review
 
-Keep validation and test summaries out of commit messages. Report executed
-checks, results and limitations in the review conversation or applicable
-evaluation records instead.
-
-List actual contributing OMF skills in `OMF-Skills` and other contributing skills in `Agent-Skills`, with comma-separated names and no empty or duplicate entries. Classify by the skill’s source, not the files being edited. Preserve legitimate `Co-authored-by` attribution without repeating the email in a skill trailer. Keep exact executed skill revisions in provenance records; timestamps alone do not identify content. Trailers identify contributions, not artifact ownership. Review and commit one changeset at a time. See [the commit provenance convention](docs/skill-contracts.md#commit-provenance-and-message-review).
+- List actual contributing skills by their source. Use `OMF-Skills` for OMF
+  skills and `Agent-Skills` for other skills. Use comma-separated names, list
+  each skill once, and omit empty trailers. Preserve legitimate `Co-authored-by`
+  attribution. Record exact skill revisions in the applicable provenance or
+  evaluation record.
+- Put downstream commit-review instructions in each distributable skill's
+  `SKILL.md` so they travel with installation. Follow the
+  [skill contract](docs/skill-contracts.md#commit-provenance-and-message-review)
+  for downstream review and provenance.
 
 ## Repository design principles
 
