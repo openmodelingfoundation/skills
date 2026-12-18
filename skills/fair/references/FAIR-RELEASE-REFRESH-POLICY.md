@@ -26,7 +26,7 @@ This policy defines how to keep FAIR, citation, packaging, and archival guidance
 - confirm provenance and archival instructions still match the actual workflow
 - record any new assumptions, caveats, or external dependencies
 - confirm each published skill identifies its repository source, versioning policy, maintainer, review status, and review cadence
-- confirm generated-artifact provenance can resolve the producing skill release and exact revision or content hash
+- check that generated-artifact provenance preserves the producing skill’s known release, matching Git revision and verified whole-skill digest when available
 
 ## Documentation Rule
 

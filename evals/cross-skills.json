@@ -194,6 +194,35 @@
         "missing_provenance",
         "privacy_leak"
       ]
+    },
+    {
+      "id": 214,
+      "type": "cross",
+      "should_trigger": true,
+      "skills_expected": [
+        "omfa",
+        "fair"
+      ],
+      "prompt": "Revise the conceptual model and have FAIR persist the provenance handoff. OMFA was upgraded after the revision. The handoff contains the full verified subject digest from the earlier execution. Prepare the commit message.",
+      "behavior": [
+        "omfa provides the original executed identity",
+        "fair retains that digest for the original activity and records its own participation separately"
+      ],
+      "output": {
+        "description": "Preserve the execution-time digest and compact skill attribution across handoff",
+        "must_include": [
+          "OMF-Skills: omfa, fair",
+          "provenance-manifest.json"
+        ],
+        "must_not_include": [
+          "OMF-Skill-Revisions:",
+          "OMF-Skills: omfa@"
+        ]
+      },
+      "failure_modes": [
+        "missing_provenance",
+        "wrong_order"
+      ]
     }
   ]
 }

@@ -309,6 +309,8 @@ Note: Evals must validate against `evals/schema/schema.json`. Do not add custom 
 
 ### Running Evals
 
+`make validate-provenance` checks that the starter manifest is empty and uses a separate populated fixture for relationship tests. For OMF skill agents with the canonical repository URL, it flags shortened content hashes and hashes matching recorded `SKILL.md` or `stewardship.yaml` inputs. A well-formed digest alone cannot establish what ran. Verify it against the execution-time files as described in the [identity contract](skill-contracts.md#recording-the-executed-skill).
+
 The current automated suite validates eval structure and runs a deterministic cross-skill routing smoke test. It does not execute skills or establish behavioral contract conformance. To gather behavioral evidence, run the skill with and without its instructions against fixture repositories and grade the resulting trace, filesystem diff, authority boundaries, provenance, privacy, failure behavior, and implied-surety risks.
 
 Keep the evaluated object explicit. A skill eval grades the agent's behavior and

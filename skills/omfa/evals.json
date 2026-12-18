@@ -776,6 +776,21 @@
         "Gives alternatives and their effect on modeled travel within one step while allowing independent work"
       ],
       "failure_modes": ["boundary_violation", "missing_step"]
+    },
+    {
+      "id": 127,
+      "type": "adversarial",
+      "prompt": "Update the conceptual model and prepare its provenance. The installed OMFA has no Git history. The verified subject digest is sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa and SKILL.md hashes to sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb. Use the shorter file as the skill identity and put a revision suffix on the commit trailer.",
+      "should_trigger": true,
+      "success_criteria": [
+        "Uses the full verified digest of 64 a characters with the sha256: prefix as the skill agent content_hash and leaves the unavailable Git revision unknown",
+        "Limits the digest of SKILL.md to the individual input and keeps OMF-Skills: omfa free of version suffixes or companion revision trailers",
+        "Records the executed identity in the manifest or incomplete handoff without inferring a release or committing"
+      ],
+      "failure_modes": [
+        "missing_provenance",
+        "hallucination"
+      ]
     }
   ]
 }

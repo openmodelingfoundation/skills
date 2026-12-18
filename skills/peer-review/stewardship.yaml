@@ -4,10 +4,10 @@ skill:
   repository: https://github.com/openmodelingfoundation/skills
 subject-revision:
   algorithm: sha256-manifest-v1
-  digest: sha256:d822371dfa941cee3ac33d0c6f97dec45aacf66f33c2e901f2373ecde683fe08
+  digest: sha256:946dd6565b8bec8d60610f43c4b66a6898252dd3336241a5c65f6d413f514871
   manifest:
   - path: SKILL.md
-    digest: sha256:ea18611735353d0429abe145e51544140ecbe820d72d39b10bdc67ef10a1bfd7
+    digest: sha256:49b6d4a3827a0d1d2bfe9f5a058fb12b7af75429482008ad1078db466ec5c9a7
   - path: assets/AUTHOR-RESPONSE-CHECKLIST-TEMPLATE.md
     digest: sha256:8ec2ec63cd05444f28350d26726d7a311b01e61c26f8b1d2063340f25cbff89d
   - path: assets/COMSES-REVIEWS-COMPRESSED.md

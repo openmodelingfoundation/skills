@@ -25,12 +25,23 @@ OMF skills inherit the repository release version. An exact skill identity consi
 1. skill name;
 2. repository source;
 3. repository release tag, when installed from a release;
-4. exact Git revision when available, otherwise a content hash when practical;
+4. exact Git revision when known and the verified whole-skill content digest when available;
 5. maintainer, review status, reviewer, review date, review evidence, and cadence recorded in skill metadata.
 
 Do not substitute a model or agent-runtime version for the skill revision. Record both when available because the skill supplies procedural knowledge while the model executes it.
 
 Use **owns** only for decision or artifact-contract authority: the owner defines the contract and resolves conflicts. Use **is responsible for** for workflow duties that do not confer authority over another skill's decisions or artifacts. Use **contributes** for a scoped, permitted modification. Provenance represents ownership as `contract_authority` and lists only agents that actually participated in an activity.
+
+### Recording the executed skill
+
+Capture identity from the files available at execution, before edits or updates. In the provenance manifest, each participating skill agent carries its own identity. Apply the same distinction in evaluation records and deferred handoffs.
+
+- Set `revision` to the full Git object ID only when it identifies the executed content. For a modified installation, retain any known base commit as context, use `unknown` for an unmatched revision, and identify the local content separately.
+- Set `content_hash` to the full [subject revision](skill-stewardship-contract.md#revision-identity) digest. Verify the included paths, their bytes and the aggregate digest against `stewardship.yaml`. If the record is stale, recompute from the executed files under the same inclusion rules. If the subject cannot be established, use `unknown` and explain the gap. Never refresh an installation merely to make a recorded identity match.
+- A digest of `SKILL.md`, a template or a reference belongs to that input entity. A hash of the stewardship record identifies the record itself. None substitutes for the whole skill.
+- When a skill changes between activities, associate the later activity with a distinct agent ID and preserve prior associations. Keep the stable skill name and artifact authority. A later observation cannot establish an earlier execution’s identity.
+
+Start new manifests from the empty FAIR template. Populate observed facts only. Omit unsupported optional fields and use `unknown` where permitted. If required evidence cannot be supplied, report incomplete provenance. Example dates, identities, reviews and decisions are never evidence.
 
 ### Displaying revision identifiers
 

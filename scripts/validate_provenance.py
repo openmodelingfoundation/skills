@@ -3,6 +3,7 @@
 import argparse
 import copy
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -11,6 +12,7 @@ import jsonschema
 
 SCHEMA_PATH = Path("skills/fair/assets/provenance-manifest-schema.json")
 TEMPLATE_PATH = Path("skills/fair/assets/provenance-manifest-template.json")
+FIXTURE_PATH = Path("scripts/fixtures/provenance-manifest.json")
 AUTHORITY_PATH = Path("docs/artifact-contracts.json")
 AUTHORITY_CONTRACTS = json.loads(AUTHORITY_PATH.read_text())["contracts"]
 
@@ -60,6 +62,24 @@ def semantic_errors(document):
             expected = contract_authority(entity["path_or_uri"])
             if expected and entity["contract_authority"] != expected:
                 errors.append(f"artifact '{entity['id']}' authority must be '{expected}'")
+
+    # Historical installations may differ from this checkout. Only compare
+    # against input evidence in the manifest, never today's local skill files.
+    file_hashes = {
+        entity["content_hash"] for entity in entities.values()
+        if entity["path_or_uri"].split("/")[-1] in {"SKILL.md", "stewardship.yaml"}
+    }
+    for agent in agents.values():
+        source = agent["source"].rstrip("/").removesuffix(".git")
+        if agent["type"] != "skill" or source != "https://github.com/openmodelingfoundation/skills":
+            continue
+        digest = agent["content_hash"]
+        if digest == "unknown":
+            continue
+        if not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
+            errors.append(f"skill '{agent['id']}' requires a full SHA-256 subject digest or unknown")
+        elif digest in file_hashes:
+            errors.append(f"skill '{agent['id']}' uses an individual file hash as its subject digest")
 
     for activity in manifest["activities"]:
         activity_id = activity["id"]
@@ -175,7 +195,7 @@ def validate_document(document, schema):
     return errors
 
 
-def run_negative_self_tests(document, schema):
+def run_self_tests(document, schema):
     mutations = []
     duplicate = copy.deepcopy(document)
     duplicate["provenance_manifest"]["agents"][0]["id"] = duplicate["provenance_manifest"]["entities"][0]["id"]
@@ -192,6 +212,21 @@ def run_negative_self_tests(document, schema):
     missing_review = copy.deepcopy(document)
     missing_review["provenance_manifest"]["reviews"] = []
     mutations.append(("missing review assertion", missing_review))
+    abbreviated = copy.deepcopy(document)
+    abbreviated["provenance_manifest"]["agents"][0]["content_hash"] = "sha256:123456789abc"
+    mutations.append(("abbreviated skill digest", abbreviated))
+    for filename in ("SKILL.md", "stewardship.yaml"):
+        file_only = copy.deepcopy(document)
+        manifest = file_only["provenance_manifest"]
+        digest = "sha256:" + "b" * 64
+        manifest["agents"][0]["content_hash"] = digest
+        manifest["entities"][1].update(path_or_uri=f"omfa/{filename}", content_hash=digest)
+        mutations.append((f"{filename} hash as skill identity", file_only))
+        distinct = copy.deepcopy(file_only)
+        distinct["provenance_manifest"]["agents"][0]["content_hash"] = "sha256:" + "a" * 64
+        errors = validate_document(distinct, schema)
+        if errors:
+            return [f"distinct subject and {filename} hashes rejected: {errors}"]
     for label, mutation in mutations:
         if not validate_document(mutation, schema):
             return [f"negative self-test accepted {label}"]
@@ -205,18 +240,27 @@ def main():
     schema = json.loads(SCHEMA_PATH.read_text())
     jsonschema.Draft7Validator.check_schema(schema)
     template = json.loads(TEMPLATE_PATH.read_text())
+    fixture = json.loads(FIXTURE_PATH.read_text())
     failures = []
-    for path, document in [(TEMPLATE_PATH, template)] + [
+    for path, document in [(TEMPLATE_PATH, template), (FIXTURE_PATH, fixture)] + [
         (path, json.loads(path.read_text())) for path in args.manifests
     ]:
         for error in validate_document(document, schema):
             failures.append(f"{path}: {error}")
-    failures.extend(run_negative_self_tests(template, schema))
+    if not failures:
+        initial = template["provenance_manifest"]
+        if any(isinstance(value, list) and value for value in initial.values()):
+            failures.append("starter template must contain no sample records")
+        if any(value != "unknown" for value in initial["project"].values()):
+            failures.append("starter template must contain no project metadata")
+        if initial["privacy"]["redaction_reviewed"] or initial["privacy"]["sensitivity"] != "restricted":
+            failures.append("starter template must default to restricted pending review")
+        failures.extend(run_self_tests(fixture, schema))
     if failures:
         for failure in failures:
             print(f"❌ provenance: {failure}")
         sys.exit(1)
-    print(f"✅ provenance schema, template, semantics, and {len(args.manifests)} project manifest(s) are valid")
+    print(f"✅ provenance schema, empty template, fixture, semantics, and {len(args.manifests)} project manifest(s) are valid")
 
 
 if __name__ == "__main__":

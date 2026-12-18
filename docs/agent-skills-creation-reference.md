@@ -72,7 +72,7 @@ Treat a skill as a versioned provenance agent. For each material creation or rev
 
 - the artifact and activity identifiers;
 - the artifact's contract authority and the skills that actually participated;
-- repository source, release version when available, and exact Git revision or content hash when observable;
+- repository source, release version when available, and matching Git revision and verified whole-skill digest when available;
 - input artifacts, templates, software, datasets, and methodological sources used;
 - consequential decisions and their rationale;
 - creation or revision time and review status;
@@ -81,7 +81,7 @@ Treat a skill as a versioned provenance agent. For each material creation or rev
 
 Use `omf-artifacts/fair/provenance-manifest.json` as the canonical project-level lineage record. Model material revisions as immutable entities and activities: retain a stable logical ID, issue a new revision ID, and link the new revision to its predecessor. Treat the manifest append as part of the transaction it records, not a recursively separate material change. Record artifact contract authority separately from agents that actually participated. Do not store raw prompts, hidden reasoning, secrets, or unnecessary personal data. Record a normalized activity summary, explicit parameters, evidence, decisions, sensitivity, and redaction status instead. Use `unknown` rather than inventing unavailable identity or runtime values.
 
-Skill identity follows the repository release when installed from a release. Record the exact Git revision when running from a checkout; otherwise record a content hash when practical. The manifest schema is owned by `fair`; other skills may append conforming evidence for artifacts they create or revise.
+Skill identity follows the repository release when installed from a release. Follow [executed skill identity](skill-contracts.md#recording-the-executed-skill). Include the portable identity rule from the skill template. Preserve verified whole-skill digests separately from file hashes and initialize manifests without sample records. The manifest schema is owned by `fair`; other skills may append conforming evidence for artifacts they create or revise.
 
 Every independently installed skill must retain the operational commit rule: request explicit approval of every consequential commit capable of affecting scientific claims, presenting its changes, scientific implications, and complete message before committing. Message approval alone is insufficient; routine meaning-preserving commits need no scientific gate. Use compact `OMF-Skills` and `Agent-Skills` trailers for actual contributing OMF and other skills respectively; omit empty trailers and retain exact executed revisions in provenance records. Follow `docs/skill-contracts.md` under Commit provenance and message review. Keep artifact ownership in the manifest and avoid duplicating Git history. Prefer native choices plus free-text feedback when available, with a plain-text fallback for other agents; no default or silence constitutes approval.
 

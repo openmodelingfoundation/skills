@@ -45,6 +45,7 @@ The FAIR Management Plan is the project's sole canonical stewardship document an
 - **Completion:** Required stewardship outputs are coherent, validated, linked to their objects, and qualified where identifiers or evidence remain unavailable.
 - **Failure:** Use `unknown`, record blocked external actions, and never imply publication, archival, or verification that did not occur.
 - **Provenance:** Maintain the canonical manifest and validate immutable entities, activities, authorization, reviews, privacy, and stale dependencies.
+- **Skill identity:** Capture the executed copy before edits. Record the exact matching Git revision when known and the full `sha256-manifest-v1` subject digest in `content_hash`. Verify `stewardship.yaml` against included paths, file bytes and aggregate digest. Recompute for local changes. Use `unknown` for unverifiable values. A `SKILL.md` hash identifies only that input. Preserve earlier agent identities when revisions change.
 - **Commits:** Before a commit that could affect scientific claims, present its changes, affected claims, evidence, uncertainty, and full message; request approval of that specific commit and wait. Review one commit at a time. Wording approval alone is insufficient; prior approval covers only unchanged reviewed changes and message. Routine meaning-preserving commits still need authorization but no scientific gate. Prefer native approve/revise/defer choices with free-text feedback; otherwise use plain text. Defaults or silence are not approval. List actual contributing OMF skills in `OMF-Skills` and other contributing skills in `Agent-Skills`, using comma-separated names and omitting empty trailers. Preserve legitimate `Co-authored-by` attribution. Keep exact executed revisions and ownership in provenance; do not duplicate Git history. This rule does not itself authorize a commit.
 
 ## Responsibility
@@ -246,14 +247,14 @@ A DMP or SMP, when required by a funder, is a secondary dissemination artifact d
 
 A maintenance plan request is a management-planning exception: first create or update `omf-artifacts/fair/fair-management-plan.md` with the relevant stewardship decisions, then derive `omf-artifacts/fair/maintenance-plan.md` from it. The maintenance plan is a secondary operational artifact and must not introduce conflicting stewardship decisions.
 
-The provenance manifest is the FAIR-owned canonical lineage record for material artifact and research-object activities under `omf-artifacts/`; keep entity `inventory_entry` values aligned with the Research Object Inventory when it exists. Use `assets/provenance-manifest-template.json` and validate its structure and semantics against `assets/provenance-manifest-schema.json`. Manifest maintenance is part of the transaction it records and is exempt from a second activity record, preventing recursive self-provenance.
+The provenance manifest is the FAIR-owned canonical lineage record for material artifact and research-object activities under `omf-artifacts/`; keep entity `inventory_entry` values aligned with the Research Object Inventory when it exists. Initialize new manifests from the empty `assets/provenance-manifest-template.json`. Populate project and privacy metadata from evidence. Never copy sample dates, versions, identities or activities. Validate the populated manifest against `assets/provenance-manifest-schema.json` and check its relationships. Manifest maintenance is part of the transaction it records and is exempt from a second activity record, preventing recursive self-provenance.
 
 A material change alters an artifact's claims, decisions, evidence, status, dependencies, contributor roles, or relationships. Formatting-only edits do not require a new activity. For each material change:
 
 - create an immutable entity for each material revision, retain a stable `logical_id`, and link revisions with `wasRevisionOf`;
 - append an immutable create, revise, derive, transform, execute, validate, review, migrate, package, publish, or archive activity; deduplicate only exact retries with the same activity ID;
 - record contract authority in the entity and authorization record, and record only actual contributors, executors, reviewers, and authorizers as activity participants;
-- identify the skill source, repository release when available, and exact Git revision or skill content hash when observable;
+- identify the skill source, known release and executed identity as specified above. Give changed skill revisions distinct agent IDs and link each activity to the copy actually used;
 - record inputs, templates, methodological sources, and consequential decisions;
 - relate revisions and derived artifacts to their predecessors; represent current, potentially stale, invalidated, and resolved dependencies with explicit dependency assertions;
 - use `unknown` for unavailable values rather than inventing them;

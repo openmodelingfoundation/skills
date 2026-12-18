@@ -4,10 +4,10 @@ skill:
   repository: https://github.com/openmodelingfoundation/skills
 subject-revision:
   algorithm: sha256-manifest-v1
-  digest: sha256:5da4962e80b1621b75d3e6f1de6061eabf7fe9fe0e1f76a3f1e2d982aef462e7
+  digest: sha256:b45c89bbf0571e8e6822840c50d5a7f5aec74a1ba87535ec7a10128522898c15
   manifest:
   - path: SKILL.md
-    digest: sha256:e2d420dae19cd79d97425ce69ad6a67ce1383901cf1dac29ae0333ae794cd2f9
+    digest: sha256:d0675e6b00efb48cabc8e6241b651299f83ea889adba2f3728a27d28137fda76
   - path: assets/DMP-TEMPLATE.md
     digest: sha256:ac1d764faf796e866453b61e0d312217f58784700cf1ee3741398cf789f804df
   - path: assets/FAIR-MP-TEMPLATE.md
@@ -21,9 +21,9 @@ subject-revision:
   - path: assets/provenance-manifest-schema.json
     digest: sha256:6385d76f4cec1fa1dbcf8a28fe9140875ba694798604b87d40a31c29e6cbe37c
   - path: assets/provenance-manifest-template.json
-    digest: sha256:0ecd65084d16d185cae7f162cc80efee6af29c3400a038e14efe9c9251e015e9
+    digest: sha256:86f161f6397f490a072311d14d10046cc4e8f17a61a3f6c08d629d7412cfb71f
   - path: references/FAIR-RELEASE-REFRESH-POLICY.md
-    digest: sha256:00746e9c2111ab4c0d96d1c9ff73d099f3819c39e74368150cc834d9be9faa3e
+    digest: sha256:0ed1b35801ad9055229d8cc89d0c7dfd58f4db644afb82395e109f9762d3e60b
   - path: references/FAIR-RSE-CROSSWALK.md
     digest: sha256:6f3375746230883ed839f0f33ccb47989fbb79c217ccb7ad2b5a07d699795a2c
   - path: references/README.md
