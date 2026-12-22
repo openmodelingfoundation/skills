@@ -25,7 +25,7 @@ Ratings below are proposals unless explicitly adopted in the reviewer judgments 
 ## Criterion 1: Ease of Execution
 
 - Rating: Pass | Partial | Fail | Not assessable
-- Evidence:
+- Evidence (reviewed revision, who ran any observed check, and the source of its result):
 - Required fixes:
 
 ## Criterion 2: Documentation Thoroughness

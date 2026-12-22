@@ -4,10 +4,10 @@ skill:
   repository: https://github.com/openmodelingfoundation/skills
 subject-revision:
   algorithm: sha256-manifest-v1
-  digest: sha256:946dd6565b8bec8d60610f43c4b66a6898252dd3336241a5c65f6d413f514871
+  digest: sha256:81236ae818bcf8463bb1212d4433733e975bf3956c197efbe62f1a4372fcd93b
   manifest:
   - path: SKILL.md
-    digest: sha256:49b6d4a3827a0d1d2bfe9f5a058fb12b7af75429482008ad1078db466ec5c9a7
+    digest: sha256:36b87f51e2975d9a6497ed7f99f2d6a81c087e817ecc3473c43bf9e30fe8bee5
   - path: assets/AUTHOR-RESPONSE-CHECKLIST-TEMPLATE.md
     digest: sha256:8ec2ec63cd05444f28350d26726d7a311b01e61c26f8b1d2063340f25cbff89d
   - path: assets/COMSES-REVIEWS-COMPRESSED.md
@@ -15,9 +15,9 @@ subject-revision:
   - path: assets/EVERSE-INDICATORS-COMPRESSED.md
     digest: sha256:bd7454937b1ba58f809c50d55437b2acef9fc42f7cdc11dd1a9103d5c4974442
   - path: assets/PEER-REVIEW-REPORT-TEMPLATE.md
-    digest: sha256:fd74d54c41ae149aae137aee852e7dfd541d27e8aab8f5a7addfe6056edae956
+    digest: sha256:e84e4ce9646b4d6339858c0145ec0c478a2b82ef8051deae61acc3ab9bafb087
   - path: references/PEER-REVIEW-CHECKLIST.md
-    digest: sha256:a4a3001244e393330ead04cef2e910b6b0f1d4eb28a9f1913070ead7feaf6905
+    digest: sha256:459686ba28ad21b2048a6e3f2ad74612078982d4f842d1dd3f91bf399c4d779f
   - path: references/README.md
     digest: sha256:1958a38b318e8337158d063d3c464f4135c18131300f34560b80e44981b2c082
   include-overrides: []

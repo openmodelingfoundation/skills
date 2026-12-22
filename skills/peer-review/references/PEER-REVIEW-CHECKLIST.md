@@ -52,7 +52,7 @@ Suggested evidence:
 
 - README installation and run sections
 - Environment files (requirements.txt, environment.yml, Dockerfile, renv.lock, etc.)
-- Example command transcripts or CI execution logs
+- Sanitized transcripts or CI summaries tied to the reviewed revision. Attribute the run and apply the read-only execution assessment in `../SKILL.md`.
 
 ## Criterion 2: Documentation Thoroughness (Required)
 
@@ -76,13 +76,14 @@ ODD-specific note:
 - [ ] Comments and docstrings explain non-obvious logic
 - [ ] Obvious technical debt is limited (dead code, duplication, hidden globals)
 - [ ] Control flow complexity is manageable for maintenance and review
-- [ ] No obvious hardcoded secrets or unsafe defaults
+- [ ] No obvious unsafe defaults
+- [ ] No hardcoded credential findings in redacted scan evidence
 
 Suggested evidence:
 
 - Representative code paths and modules
 - Static analysis/lint findings if available
-- Security scans or manual checks for secret leakage
+- Pre-redacted findings supplied by the reviewer or trusted CI. Apply the credential handling rule in `../SKILL.md` and mark the check Not assessable when safe scan evidence is unavailable.
 
 ## Research Software Quality Indicators (Supporting, Non-Gating)
 
@@ -98,18 +99,19 @@ Core indicators:
 - [ ] Software specifies requirements/dependencies
 - [ ] Software has tests
 - [ ] Software has CI workflows
-- [ ] Software provides issue tracking
+- [ ] Repository metadata shows that the software provides issue tracking
 - [ ] Metadata is sufficiently descriptive and up to date
 
 Policy constraints:
 
 - Missing tests and missing CI are Major findings but nonblocking by default.
 - Escalate only if absence of tests/CI materially undermines a required criterion (for example, execution claims cannot be reproduced).
+- Use only relevant issue or pull request excerpts supplied by the reviewer for identified items.
 
 Optional advanced indicators:
 
 - [ ] No critical vulnerabilities known
-- [ ] No leaked credentials
+- [ ] No credential exposure findings in redacted scan evidence
 - [ ] Lint/static-analysis hygiene
 - [ ] Functional correctness measures where applicable
 
